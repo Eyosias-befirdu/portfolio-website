@@ -1,0 +1,21 @@
+{
+  "name": "eyosias-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Eyosias Befirdu - Full-Stack Developer & AI Engineer",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static build complete'",
+    "start": "python -m http.server 3000",
+    "dev": "python -m http.server 3000"
+  },
+  "keywords": [
+    "portfolio", 
+    "fullstack", 
+    "ai", 
+    "machine-learning", 
+    "developer",
+    "ethiopia"
+  ],
+  "author": "Eyosias Befirdu <eyosibef@gmail.com>",
+  "license": "MIT"
+}

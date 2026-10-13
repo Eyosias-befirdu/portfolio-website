@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Eyosias Befirdu">
+    <meta property="og:title" content="Eyosias Befirdu | Full-Stack Developer & AI Engineer">
+    <meta property="og:description" content="Portfolio of Eyosias Befirdu — Full-Stack Developer & AI/ML Engineer at INSA, Ethiopia. Specializing in Python, React, Computer Vision, and AWS.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/photo1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eyosias Befirdu | Full-Stack Developer & AI Engineer">
+    <meta name="twitter:description" content="Portfolio showcasing full-stack development and AI/ML engineering expertise">
+    <title>Eyosias Befirdu Lemma | Full-Stack Developer & AI Engineer</title>
+    <meta name="description" content="Portfolio of Eyosias Befirdu Lemma — Full-Stack Developer & AI/ML Engineer at INSA, Ethiopia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon">🌙</span>
+    </button>
+
+    <!-- Back to Top Ring -->
+    <button class="btt-btn" id="btt-btn" aria-label="Back to top">
+        <svg class="btt-ring" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+            <circle cx="22" cy="22" r="19" fill="none" stroke="url(#ring-grad)" stroke-width="2"
+                stroke-dasharray="119.4" stroke-dashoffset="119.4"
+                stroke-linecap="round" id="btt-progress-circle"/>
+            <defs>
+                <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Currently Building Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-inner">
+            <span>🔨 Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
+            <span>🚀 Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
+            <span>📚 Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
+            <span>🎯 Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
+            <span>🔨 Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
+            <span>🚀 Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
+            <span>📚 Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
+            <span>🎯 Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- Easter Egg Modal -->
+    <div class="easter-egg-modal" id="easter-modal">
+        <div class="easter-content glass">
+            <div class="easter-icon">🎉</div>
+            <h3>You found the secret!</h3>
+            <p>↑↑↓↓←→←→BA — classic Konami Code.<br>You clearly have great taste. Let's work together!</p>
+            <a href="mailto:eyosibef@gmail.com" class="btn btn-primary">Hire Me Now</a>
+            <button class="easter-close" id="easter-close">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- AI Neural Network Canvas (hero background layer) -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- Background Glows -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">Eyosias<span>.</span></a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certs</a>
+                <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                <a href="assets/Eyosias-CV.pdf" download class="btn btn-cv" aria-label="Download CV">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    CV
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================== HERO ===================== -->
+        <section id="hero" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="ai-greeting fade-up" id="ai-greeting">
+                        <span class="ai-greeting-icon">🤖</span>
+                        <span id="ai-greeting-text">Good day, visitor!</span>
+                        <span class="ai-tag">AI</span>
+                    </div>
+                    <span class="badge fade-up">
+                        <span class="badge-dot"></span>
+                        Available for new opportunities
+                    </span>
+                    <h1 class="hero-title fade-up" style="animation-delay:0.1s">
+                        Hi, I'm<br>
+                        <span class="gradient-text">Eyosias Befirdu</span>
+                    </h1>
+                    <p class="hero-typed fade-up" style="animation-delay:0.2s">
+                        I build <span id="typed-text"></span><span class="typed-cursor">|</span>
+                    </p>
+                    <p class="hero-subtitle fade-up" style="animation-delay:0.3s">
+                        Full-Stack Developer &amp; AI/ML Engineer at
+                        <strong class="highlight">INSA Ethiopia</strong>.
+                        I craft scalable web apps and intelligent systems that solve real problems.
+                    </p>
+                    <div class="hero-actions fade-up" style="animation-delay:0.4s">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>View My Work</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                        <a href="assets/Eyosias-CV.pdf" download class="btn btn-cv-hero">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download CV
+                        </a>
+                    </div>
+                    <div class="hero-socials fade-up" style="animation-delay:0.5s">
+                        <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/eyosias-befirdu-0a4853399" target="_blank" rel="noopener" class="social-pill" aria-label="LinkedIn">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="mailto:eyosibef@gmail.com" class="social-pill" aria-label="Email">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Email
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual fade-up" style="animation-delay:0.5s">
+                    <!-- Glow spotlight behind photo -->
+                    <div class="photo-spotlight"></div>
+
+                    <!-- Outer orbit ring with dots -->
+                    <div class="orbit-ring">
+                        <div class="orbit-dot od-1"><span>⚡</span></div>
+                        <div class="orbit-dot od-2"><span>🧠</span></div>
+                        <div class="orbit-dot od-3"><span>☁️</span></div>
+                        <div class="orbit-dot od-4"><span>🔥</span></div>
+                    </div>
+
+                    <!-- Hexagonal photo frame -->
+                    <div class="hex-frame tilt-element">
+                        <div class="hex-border"></div>
+                        <div class="hex-inner">
+                            <div class="image-slider">
+                                <img src="assets/photo1.jpg" alt="Eyosias 1" class="slider-img active">
+                                <img src="assets/photo2.jpg" alt="Eyosias 2" class="slider-img">
+                                <img src="assets/photo3.jpg" alt="Eyosias 3" class="slider-img">
+                                <img src="assets/photo4.jpg" alt="Eyosias 4" class="slider-img">
+                                <img src="assets/photo5.jpg" alt="Eyosias 5" class="slider-img">
+                            </div>
+                            <div class="hex-overlay"></div>
+                        </div>
+                        <!-- Photo dot indicators -->
+                        <div class="photo-dots">
+                            <span class="photo-dot active" data-idx="0"></span>
+                            <span class="photo-dot" data-idx="1"></span>
+                            <span class="photo-dot" data-idx="2"></span>
+                            <span class="photo-dot" data-idx="3"></span>
+                            <span class="photo-dot" data-idx="4"></span>
+                        </div>
+                    </div>
+
+                    <!-- Floating info cards -->
+                    <div class="info-card ic-top glass">
+                        <div class="ic-icon">🏆</div>
+                        <div class="ic-text">
+                            <strong>4+ Years</strong>
+                            <span>Experience</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card ic-right glass">
+                        <div class="ic-icon">🤖</div>
+                        <div class="ic-text">
+                            <strong>AI Engineer</strong>
+                            <span>Computer Vision</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card ic-bottom glass">
+                        <div class="ic-icon">☁️</div>
+                        <div class="ic-text">
+                            <strong>AWS Certified</strong>
+                            <span>Cloud Practitioner</span>
+                        </div>
+                    </div>
+
+                    <!-- Decorative corner elements -->
+                    <div class="deco-corner dc-tl"></div>
+                    <div class="deco-corner dc-br"></div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to about">
+                <div class="scroll-arrow-wrap">
+                    <svg class="scroll-arrow-svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+                        <circle cx="22" cy="22" r="20" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                        <circle class="scroll-ring-fill" cx="22" cy="22" r="20"
+                            stroke="url(#sg)" stroke-width="1.5"
+                            stroke-dasharray="125.6" stroke-dashoffset="125.6"
+                            stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="sg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#ec4899"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- animated chevron arrows stacked -->
+                        <path class="sa-1" d="M15 18l7 7 7-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="sa-2" d="M15 23l7 7 7-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    </svg>
+                    <span class="scroll-label">Scroll</span>
+                </div>
+            </a>
+        </section>
+
+        <!-- ===================== ABOUT ===================== -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Who I Am</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p>I'm <strong>Eyosias Befirdu Lemma</strong>, a full-stack developer and AI/ML engineer based in <strong>Addis Ababa, Ethiopia</strong>. I graduated with a Bachelor of Science in Information Science from <strong>Haramaya University</strong> in 2024.</p>
+                        <p>Currently at the <strong>Information Network Security Administration (INSA)</strong>, I build secure national-level systems, develop AI-powered computer vision tools, and architect scalable web applications.</p>
+                        <p>I'm passionate about turning complex problems into elegant solutions — whether that means designing a fluid UI, training a neural network, or optimising a backend pipeline for performance.</p>
+                        <div class="about-tags">
+                            <span>Open to remote roles</span>
+                            <span>Full-Stack</span>
+                            <span>AI/ML</span>
+                            <span>Addis Ababa, ET</span>
+                        </div>
+                    </div>
+                    <div class="stats-grid reveal" style="transition-delay:0.2s">
+                        <div class="stat-card glass">
+                            <h3 class="stat-number counter" data-target="4" data-suffix="+">0</h3>
+                            <p class="stat-label">Years Experience</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-number counter" data-target="20" data-suffix="+">0</h3>
+                            <p class="stat-label">Projects Built</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-number counter" data-target="3" data-suffix="">0</h3>
+                            <p class="stat-label">Certifications</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3 class="stat-number counter" data-target="2" data-suffix="">0</h3>
+                            <p class="stat-label">Languages Spoken</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== EXPERIENCE ===================== -->
+        <section id="experience" class="section bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Career</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass">
+                            <div class="timeline-header">
+                                <div>
+                                    <h3>Full-Stack Software Developer</h3>
+                                    <p class="timeline-company">Information Network Security Administration (INSA)</p>
+                                </div>
+                                <span class="timeline-badge">2+ Years</span>
+                            </div>
+                            <ul class="timeline-list">
+                                <li>Developed scalable, secure web applications serving national-level operations</li>
+                                <li>Built AI-based computer vision solutions for real-time object detection and image classification</li>
+                                <li>Collaborated cross-functionally on high-security systems with strict performance SLAs</li>
+                                <li>Improved system performance and reliability through architecture reviews and optimisations</li>
+                            </ul>
+                            <div class="timeline-tags">
+                                <span>Python</span><span>React</span><span>FastAPI</span>
+                                <span>Computer Vision</span><span>TensorFlow</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal" style="transition-delay:0.15s">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass">
+                            <div class="timeline-header">
+                                <div>
+                                    <h3>B.Sc. Information Science</h3>
+                                    <p class="timeline-company">Haramaya University — Ethiopia</p>
+                                </div>
+                                <span class="timeline-badge">Graduated 2024</span>
+                            </div>
+                            <ul class="timeline-list">
+                                <li>Studied software engineering, data structures, algorithms, and database systems</li>
+                                <li>Completed coursework in artificial intelligence, networking, and information security</li>
+                                <li>Earned Entrepreneurship certification during studies</li>
+                            </ul>
+                            <div class="timeline-tags">
+                                <span>Information Science</span><span>Algorithms</span><span>Databases</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SKILLS ===================== -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">What I Know</span>
+                    <h2 class="section-title">Technical Arsenal</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card glass reveal">
+                        <div class="skill-icon ai-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+                        </div>
+                        <h3>AI &amp; Machine Learning</h3>
+                        <p>Training and deploying intelligent models for vision and NLP tasks.</p>
+                        <ul class="skill-tags">
+                            <li>TensorFlow</li><li>PyTorch</li><li>Scikit-Learn</li>
+                            <li>Computer Vision</li><li>OpenCV</li><li>Deep Learning</li>
+                        </ul>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <span>Computer Vision</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <span>ML Modelling</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card glass reveal" style="transition-delay:0.1s">
+                        <div class="skill-icon py-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        </div>
+                        <h3>Python Backend</h3>
+                        <p>Building high-performance, scalable server-side architectures.</p>
+                        <ul class="skill-tags">
+                            <li>FastAPI</li><li>Django</li><li>Flask</li>
+                            <li>REST APIs</li><li>Pandas</li><li>SQLAlchemy</li>
+                        </ul>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <span>FastAPI / Django</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <span>Database Design</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card glass reveal" style="transition-delay:0.2s">
+                        <div class="skill-icon fs-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3>Full-Stack Web</h3>
+                        <p>Creating beautiful, responsive, and dynamic web experiences.</p>
+                        <ul class="skill-tags">
+                            <li>React</li><li>Next.js</li><li>TypeScript</li>
+                            <li>Node.js</li><li>PostgreSQL</li><li>TailwindCSS</li>
+                        </ul>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <span>React / Next.js</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="87"></div></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <span>Node / APIs</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="83"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card glass reveal" style="transition-delay:0.3s">
+                        <div class="skill-icon cloud-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        </div>
+                        <h3>Cloud &amp; DevOps</h3>
+                        <p>Deploying and maintaining secure cloud infrastructure.</p>
+                        <ul class="skill-tags">
+                            <li>AWS</li><li>Docker</li><li>Linux</li>
+                            <li>CI/CD</li><li>Firebase</li><li>Git</li>
+                        </ul>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <span>AWS (Certified)</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <span>Docker / Linux</span>
+                                <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PROJECTS ===================== -->
+        <section id="projects" class="section bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">What I've Built</span>
+                    <h2 class="section-title">Selected Works</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="projects-grid">
+
+                    <div class="project-card glass reveal">
+                        <div class="project-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.25) 0%,rgba(99,102,241,0.06) 100%)">
+                            <div class="project-img-icon">🧠</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>AI</span><span>Python</span><span>Computer Vision</span></div>
+                            <h3 class="project-title">AI Image Classification System</h3>
+                            <p class="project-desc">A computer vision model for image classification using deep learning techniques. Improved accuracy through model tuning and advanced data preprocessing pipelines.</p>
+                            <div class="project-footer">
+                                <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener" class="project-link">
+                                    View on GitHub
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </a>
+                                <button class="btn-case" data-case="0">Case Study →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card glass reveal" style="transition-delay:0.1s">
+                        <div class="project-img" style="background:linear-gradient(135deg,rgba(20,184,166,0.25) 0%,rgba(20,184,166,0.06) 100%)">
+                            <div class="project-img-icon">🌐</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>Full-Stack</span><span>React</span><span>FastAPI</span></div>
+                            <h3 class="project-title">Full-Stack Web Application</h3>
+                            <p class="project-desc">A scalable web application with complete frontend and backend integration. Implemented secure user authentication, database management, and RESTful APIs.</p>
+                            <div class="project-footer">
+                                <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener" class="project-link">
+                                    View on GitHub
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </a>
+                                <button class="btn-case" data-case="1">Case Study →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card glass reveal" style="transition-delay:0.2s">
+                        <div class="project-img" style="background:linear-gradient(135deg,rgba(236,72,153,0.25) 0%,rgba(236,72,153,0.06) 100%)">
+                            <div class="project-img-icon">🎯</div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>AI</span><span>Deep Learning</span><span>Real-time</span></div>
+                            <h3 class="project-title">AI-Powered Detection System</h3>
+                            <p class="project-desc">An object detection system using deep learning models, optimised for real-time processing performance. Deployed in a secure environment with high-throughput requirements.</p>
+                            <div class="project-footer">
+                                <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener" class="project-link">
+                                    View on GitHub
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </a>
+                                <button class="btn-case" data-case="2">Case Study →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TECH STACK ===================== -->
+        <section id="techstack" class="section bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Tools &amp; Technologies</span>
+                    <h2 class="section-title">Tech Stack</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="tech-cloud reveal">
+                    <div class="tech-item" style="--c:#61DAFB"><div class="tech-logo">⚛️</div><span>React</span></div>
+                    <div class="tech-item" style="--c:#000000"><div class="tech-logo">▲</div><span>Next.js</span></div>
+                    <div class="tech-item" style="--c:#3776AB"><div class="tech-logo">🐍</div><span>Python</span></div>
+                    <div class="tech-item" style="--c:#009688"><div class="tech-logo">⚡</div><span>FastAPI</span></div>
+                    <div class="tech-item" style="--c:#092E20"><div class="tech-logo">🎯</div><span>Django</span></div>
+                    <div class="tech-item" style="--c:#EE4C2C"><div class="tech-logo">🔥</div><span>PyTorch</span></div>
+                    <div class="tech-item" style="--c:#FF6F00"><div class="tech-logo">🧠</div><span>TensorFlow</span></div>
+                    <div class="tech-item" style="--c:#2496ED"><div class="tech-logo">🐳</div><span>Docker</span></div>
+                    <div class="tech-item" style="--c:#FF9900"><div class="tech-logo">☁️</div><span>AWS</span></div>
+                    <div class="tech-item" style="--c:#F05032"><div class="tech-logo">🌿</div><span>Git</span></div>
+                    <div class="tech-item" style="--c:#4DB33D"><div class="tech-logo">🍃</div><span>MongoDB</span></div>
+                    <div class="tech-item" style="--c:#336791"><div class="tech-logo">🐘</div><span>PostgreSQL</span></div>
+                    <div class="tech-item" style="--c:#3178C6"><div class="tech-logo">📘</div><span>TypeScript</span></div>
+                    <div class="tech-item" style="--c:#339933"><div class="tech-logo">🟢</div><span>Node.js</span></div>
+                    <div class="tech-item" style="--c:#FFCA28"><div class="tech-logo">🔥</div><span>Firebase</span></div>
+                    <div class="tech-item" style="--c:#02569B"><div class="tech-logo">💙</div><span>Flutter</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TESTIMONIALS ===================== -->
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Social Proof</span>
+                    <h2 class="section-title">What People Say</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass reveal">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">Eyosias demonstrated exceptional skill in building our computer vision pipeline. His ability to translate complex AI requirements into clean, deployable code is impressive.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background:linear-gradient(135deg,#6366f1,#ec4899)">M</div>
+                            <div>
+                                <strong>Manager, INSA</strong>
+                                <span>Information Network Security Administration</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass reveal" style="transition-delay:.1s">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">A true full-stack developer who bridges frontend elegance with backend robustness. Eyosias consistently delivers high-quality solutions ahead of schedule.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background:linear-gradient(135deg,#14b8a6,#6366f1)">T</div>
+                            <div>
+                                <strong>Tech Lead</strong>
+                                <span>Software Development Team</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass reveal" style="transition-delay:.2s">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">His deep understanding of machine learning combined with strong communication skills makes Eyosias a rare and valuable asset in any tech team.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background:linear-gradient(135deg,#ec4899,#f97316)">S</div>
+                            <div>
+                                <strong>Senior Developer</strong>
+                                <span>Haramaya University Alumni</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CERTIFICATIONS ===================== -->
+        <section id="certifications" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Credentials</span>
+                    <h2 class="section-title">Certifications</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="certs-grid">
+                    <div class="cert-card glass reveal">
+                        <div class="cert-icon" style="background:rgba(255,153,0,0.12);color:#ff9900">☁️</div>
+                        <div class="cert-body">
+                            <h3>AWS Certified Cloud Practitioner</h3>
+                            <p>Amazon Web Services</p>
+                        </div>
+                        <div class="cert-badge">Verified</div>
+                    </div>
+                    <div class="cert-card glass reveal" style="transition-delay:0.1s">
+                        <div class="cert-icon" style="background:rgba(99,102,241,0.12);color:#6366f1">🎓</div>
+                        <div class="cert-body">
+                            <h3>Entrepreneurship</h3>
+                            <p>Haramaya University</p>
+                        </div>
+                        <div class="cert-badge">Completed</div>
+                    </div>
+                    <div class="cert-card glass reveal" style="transition-delay:0.2s">
+                        <div class="cert-icon" style="background:rgba(20,184,166,0.12);color:#14b8a6">💼</div>
+                        <div class="cert-body">
+                            <h3>Employability Skills</h3>
+                            <p>Dereja</p>
+                        </div>
+                        <div class="cert-badge">Completed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== GITHUB ACTIVITY ===================== -->
+        <section id="github" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Live Activity</span>
+                    <h2 class="section-title">GitHub Repos</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="github-grid" id="github-grid">
+                    <div class="github-loading">
+                        <div class="gh-spinner"></div>
+                        <span>Fetching repos…</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== RADAR CHART ===================== -->
+        <section id="radar" class="section bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Skill Depth</span>
+                    <h2 class="section-title">Skills Radar</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="radar-wrapper reveal">
+                    <canvas id="radar-canvas" width="420" height="420"></canvas>
+                    <div class="radar-legend">
+                        <div class="rl-item"><span class="rl-dot" style="background:#6366f1"></span>AI / ML</div>
+                        <div class="rl-item"><span class="rl-dot" style="background:#ec4899"></span>Python Backend</div>
+                        <div class="rl-item"><span class="rl-dot" style="background:#14b8a6"></span>Full-Stack Web</div>
+                        <div class="rl-item"><span class="rl-dot" style="background:#f97316"></span>Cloud / DevOps</div>
+                        <div class="rl-item"><span class="rl-dot" style="background:#eab308"></span>Mobile / Flutter</div>
+                        <div class="rl-item"><span class="rl-dot" style="background:#38bdf8"></span>Security</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TERMINAL SNIPPET ===================== -->
+        <section id="terminal" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Code in Action</span>
+                    <h2 class="section-title">Live Code Snippet</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="terminal-wrapper reveal">
+                    <div class="terminal-window glass">
+                        <div class="terminal-header">
+                            <span class="t-dot t-red"></span>
+                            <span class="t-dot t-yellow"></span>
+                            <span class="t-dot t-green"></span>
+                            <span class="terminal-title">eyosias@dev: ~/projects/ai-vision</span>
+                            <div class="terminal-tabs">
+                                <button class="t-tab active" data-snippet="0">detector.py</button>
+                                <button class="t-tab" data-snippet="1">api.py</button>
+                                <button class="t-tab" data-snippet="2">train.py</button>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <pre class="terminal-code" id="terminal-code"></pre>
+                            <span class="terminal-cursor">█</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BLOG / DEV NOTES ===================== -->
+        <section id="blog" class="section bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Thoughts &amp; Learnings</span>
+                    <h2 class="section-title">Dev Notes</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card glass reveal">
+                        <div class="blog-tag">AI / ML</div>
+                        <h3 class="blog-title">How I Built a Real-Time Object Detection System at INSA</h3>
+                        <p class="blog-excerpt">From data collection to deployment — the complete story of building a computer vision pipeline that runs at 30fps on edge hardware.</p>
+                        <div class="blog-meta">
+                            <span>📅 August 2026</span>
+                            <span>⏱ 5 min read</span>
+                        </div>
+                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    </article>
+                    <article class="blog-card glass reveal" style="transition-delay:.1s">
+                        <div class="blog-tag" style="background:rgba(20,184,166,.12);color:#14b8a6;border-color:rgba(20,184,166,.25)">Full-Stack</div>
+                        <h3 class="blog-title">FastAPI vs Django: What I Actually Use at Work</h3>
+                        <p class="blog-excerpt">A practical comparison after using both in production. When to choose each, performance benchmarks, and the gotchas nobody tells you about.</p>
+                        <div class="blog-meta">
+                            <span>📅 July 2026</span>
+                            <span>⏱ 4 min read</span>
+                        </div>
+                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    </article>
+                    <article class="blog-card glass reveal" style="transition-delay:.2s">
+                        <div class="blog-tag" style="background:rgba(236,72,153,.12);color:#ec4899;border-color:rgba(236,72,153,.25)">Career</div>
+                        <h3 class="blog-title">Getting AWS Certified as a Self-Taught Developer in Ethiopia</h3>
+                        <p class="blog-excerpt">My study plan, free resources, and the mindset shifts that helped me pass the AWS Cloud Practitioner exam on the first try.</p>
+                        <div class="blog-meta">
+                            <span>📅 June 2026</span>
+                            <span>⏱ 6 min read</span>
+                        </div>
+                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTACT ===================== -->
+        <section id="contact" class="section bg-alt">
+            <div class="container">
+                <div class="contact-wrapper glass reveal">
+                    <div class="contact-info">
+                        <span class="section-label">Get In Touch</span>
+                        <h2>Let's build something <span class="gradient-text">amazing</span> together.</h2>
+                        <p>I'm open to new opportunities, collaborations, or just a good conversation about tech. Drop me a message and I'll get back to you.</p>
+                        <div class="contact-details">
+                            <a href="mailto:eyosibef@gmail.com" class="contact-detail-item">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                eyosibef@gmail.com
+                            </a>
+                            <a href="tel:+251909189149" class="contact-detail-item">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                                +251 909 189 149
+                            </a>
+                            <span class="contact-detail-item">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Addis Ababa, Ethiopia
+                            </span>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/eyosias-befirdu-0a4853399" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                            <a href="mailto:eyosibef@gmail.com" class="social-icon" aria-label="Email">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message
+                                <span class="sentiment-label" id="sentiment-label"></span>
+                            </label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            <div class="sentiment-bar-wrap" id="sentiment-bar-wrap">
+                                <div class="sentiment-track">
+                                    <div class="sentiment-fill" id="sentiment-fill"></div>
+                                </div>
+                                <div class="sentiment-tags" id="sentiment-tags"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">
+                            <span class="btn-text">Send Message</span>
+                            <svg class="btn-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="#hero" class="logo">Eyosias<span>.</span></a>
+            <p>&copy; 2026 Eyosias Befirdu Lemma &mdash; Full-Stack Developer &amp; AI Engineer</p>
+            <div class="visitor-counter" id="visitor-counter">
+                <span class="vc-icon">👁</span>
+                <span>You are visitor <strong id="vc-num">…</strong></span>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/eyosias-befirdu-0a4853399" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:eyosibef@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== CHATBOT WIDGET ===================== -->
+    <div class="chat-widget" id="chat-widget">
+        <button class="chat-toggle" id="chat-toggle" aria-label="Open chat">
+            <span class="chat-icon-open">💬</span>
+            <span class="chat-icon-close">✕</span>
+            <span class="chat-notif">1</span>
+        </button>
+        <div class="chat-box glass" id="chat-box">
+            <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div>
+                    <strong>Ask Eyosias</strong>
+                    <span class="chat-status"><span class="chat-online-dot"></span>AI Assistant · Online</span>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg bot">
+                    <span>Hey! 👋 I'm Eyosias's AI assistant. Ask me about his skills, experience, availability, or anything else!</span>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="chat-suggest" data-q="What's your tech stack?">Tech stack?</button>
+                    <button class="chat-suggest" data-q="Are you available for hire?">Available?</button>
+                    <button class="chat-suggest" data-q="Tell me about your projects">Projects?</button>
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input" placeholder="Ask me anything…" autocomplete="off">
+                <button id="chat-send" aria-label="Send">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== CASE STUDY MODAL ===================== -->
+    <div class="modal-overlay" id="case-modal">
+        <div class="modal-box glass">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
