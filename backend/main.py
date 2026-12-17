@@ -1,8 +1,11 @@
+import asyncio
 import io
 import os
+import smtplib
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from email.message import EmailMessage
 import httpx
 from fastapi import FastAPI, HTTPException, Depends, Request, Header, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +20,31 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
 ADMIN_KEY          = os.getenv("ADMIN_KEY", "")
+NOTIFY_EMAIL       = os.getenv("NOTIFY_EMAIL", "eyosibef@gmail.com")
+SMTP_HOST          = os.getenv("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT          = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER          = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD      = os.getenv("SMTP_PASSWORD", "")
+
+
+def send_email_notification(sender_name: str, sender_email: str, body_text: str) -> None:
+    if not (SMTP_USER and SMTP_PASSWORD and NOTIFY_EMAIL):
+        return
+    msg = EmailMessage()
+    msg["Subject"] = f"You have a new message from {sender_name}"
+    msg["From"] = SMTP_USER
+    msg["To"] = NOTIFY_EMAIL
+    msg["Reply-To"] = sender_email
+    msg.set_content(
+        f"You have a new message on your portfolio:\n\n"
+        f"Name: {sender_name}\n"
+        f"Email: {sender_email}\n\n"
+        f"Message:\n{body_text}\n"
+    )
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10) as server:
+        server.starttls()
+        server.login(SMTP_USER, SMTP_PASSWORD)
+        server.send_message(msg)
 ALLOWED_ORIGINS = [
     o.strip()
     for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
@@ -124,6 +152,13 @@ async def create_contact_message(message: MessageCreate, request: Request, db: S
             tg_text = f"New Portfolio Message\nFrom: {name} ({message.email})\n\n{body}"
             async with httpx.AsyncClient(timeout=5) as client:
                 await client.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": tg_text})
+        except Exception:
+            pass
+
+    # Optional instant email notification when SMTP_USER + SMTP_PASSWORD are set
+    if SMTP_USER and SMTP_PASSWORD:
+        try:
+            await asyncio.to_thread(send_email_notification, name, str(message.email), body)
         except Exception:
             pass
 
