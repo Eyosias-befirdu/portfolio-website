@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body class="dark-mode">
     <!-- Cybernetic Iris Portal Entrance -->
@@ -52,98 +52,122 @@
         </div>
 
         <div class="door-walker" id="door-walker">
-            <div class="walker-speech" id="walker-speech">Hey! Glad you stopped by.</div>
-            <svg class="walker-svg" viewBox="0 0 180 280" width="170" height="260" aria-hidden="true">
+            <div class="walker-speech" id="walker-speech">Hello! Welcome to my portfolio.</div>
+            <svg class="walker-svg" viewBox="0 0 200 290" width="185" height="270" aria-hidden="true">
                 <defs>
-                    <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#c67848"/>
-                        <stop offset="100%" stop-color="#9e562c"/>
+                    <radialGradient id="wSkin" cx="45%" cy="38%" r="58%">
+                        <stop offset="0%" stop-color="#c98860"/>
+                        <stop offset="65%" stop-color="#a86843"/>
+                        <stop offset="100%" stop-color="#7c4729"/>
+                    </radialGradient>
+                    <linearGradient id="wJacket" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#273244"/>
+                        <stop offset="55%" stop-color="#141c2b"/>
+                        <stop offset="100%" stop-color="#090d16"/>
                     </linearGradient>
-                    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#b87b56"/>
-                        <stop offset="100%" stop-color="#9b603e"/>
+                    <linearGradient id="wTee" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e2c2a0"/>
+                        <stop offset="100%" stop-color="#b8926c"/>
+                    </linearGradient>
+                    <linearGradient id="wLens" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="rgba(56,189,248,0.34)"/>
+                        <stop offset="100%" stop-color="rgba(99,102,241,0.12)"/>
                     </linearGradient>
                 </defs>
 
-                <!-- Back / Left Arm -->
+                <!-- Back / Left Arm + Detailed Hand -->
                 <g class="char-arm char-arm-left">
-                    <path d="M56 106 C42 126, 38 152, 44 174" stroke="#f1f5f9" stroke-width="16" stroke-linecap="round" fill="none"/>
-                    <circle cx="44" cy="177" r="7.5" fill="url(#skinGrad)"/>
+                    <path d="M64 114 C48 134, 44 160, 50 182" stroke="url(#wJacket)" stroke-width="18" stroke-linecap="round" fill="none"/>
+                    <path d="M46 181 C44 190, 54 194, 57 185 C58 180, 52 177, 46 181 Z" fill="url(#wSkin)"/>
+                    <path d="M47 186 L46 193 M50 187 L50 194 M53 187 L54 193" stroke="#9b603e" stroke-width="2" stroke-linecap="round"/>
                 </g>
 
                 <!-- Back / Left Leg -->
                 <g class="char-leg char-leg-left">
-                    <path d="M76 184 L68 242" stroke="#1e293b" stroke-width="19" stroke-linecap="round"/>
-                    <path d="M62 246 L78 246" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
-                    <path d="M60 250 L80 250" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M84 192 L76 250" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
+                    <path d="M68 254 L86 254" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M66 258 L88 258" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
                 </g>
 
                 <!-- Front / Right Leg -->
                 <g class="char-leg char-leg-right">
-                    <path d="M104 184 L112 242" stroke="#0f172a" stroke-width="19" stroke-linecap="round"/>
-                    <path d="M106 246 L124 246" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
-                    <path d="M104 250 L126 250" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M116 192 L124 250" stroke="#0f172a" stroke-width="20" stroke-linecap="round"/>
+                    <path d="M116 254 L136 254" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M114 258 L138 258" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
                 </g>
 
-                <!-- Torso: Varsity Jacket + Dark Shirt + Silver Chain -->
+                <!-- Torso: Black Bomber Jacket + Beige Tee + Silver Chain -->
                 <g class="char-torso">
-                    <!-- Jacket Body -->
-                    <path d="M56 102 C56 92, 124 92, 124 102 L120 186 C120 190, 60 190, 60 186 Z" fill="url(#jacketGrad)"/>
-                    <!-- Dark Inner T-Shirt -->
-                    <path d="M77 96 L103 96 L100 186 L80 186 Z" fill="#0f172a"/>
-                    <!-- Jacket Collar Stripes -->
-                    <path d="M74 96 Q90 108 106 96" stroke="#f8fafc" stroke-width="3.5" fill="none"/>
-                    <!-- Silver Chain & Cross -->
-                    <path d="M81 99 Q90 122 99 99" stroke="#e2e8f0" stroke-width="2" fill="none"/>
-                    <line x1="90" y1="111" x2="90" y2="121" stroke="#f8fafc" stroke-width="2"/>
-                    <line x1="87" y1="114" x2="93" y2="114" stroke="#f8fafc" stroke-width="2"/>
-                    <!-- Jacket Buttons -->
-                    <circle cx="98" cy="134" r="2.5" fill="#1e293b"/>
-                    <circle cx="98" cy="154" r="2.5" fill="#1e293b"/>
-                    <circle cx="98" cy="174" r="2.5" fill="#1e293b"/>
+                    <path d="M64 110 C64 98, 136 98, 136 110 L132 194 C132 198, 68 198, 68 194 Z" fill="url(#wJacket)"/>
+                    <path d="M83 102 L117 102 L114 194 L86 194 Z" fill="url(#wTee)"/>
+                    <path d="M81 102 L85 194 M119 102 L115 194" stroke="#334155" stroke-width="2.6" fill="none"/>
+                    <!-- Silver Chain -->
+                    <path d="M88 104 Q100 124 112 104" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="3 1.5" fill="none"/>
                 </g>
 
-                <!-- Head & Curly Hair & Smile & Earbud -->
+                <!-- Head & Face (Brand Character Likeness) -->
                 <g class="char-head">
-                    <!-- Neck -->
-                    <rect x="81" y="76" width="18" height="22" rx="8" fill="url(#skinGrad)"/>
-                    <!-- Ears -->
-                    <ellipse cx="64" cy="58" rx="5" ry="8" fill="#9b603e"/>
-                    <ellipse cx="116" cy="58" rx="5" ry="8" fill="#9b603e"/>
-                    <!-- White Earbud -->
-                    <circle cx="64" cy="60" r="3.2" fill="#ffffff"/>
-                    <line x1="64" y1="60" x2="62" y2="67" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Face -->
-                    <rect x="66" y="28" width="48" height="54" rx="22" fill="url(#skinGrad)"/>
-                    <!-- Curly Hair -->
-                    <g fill="#18181b">
-                        <circle cx="70" cy="28" r="10"/>
-                        <circle cx="82" cy="21" r="11"/>
-                        <circle cx="96" cy="20" r="11"/>
-                        <circle cx="109" cy="27" r="10"/>
-                        <circle cx="66" cy="37" r="7"/>
-                        <circle cx="114" cy="37" r="7"/>
-                        <circle cx="90" cy="24" r="10"/>
+                    <rect x="90" y="82" width="20" height="24" rx="9" fill="url(#wSkin)"/>
+                    <ellipse cx="71" cy="60" rx="5" ry="8.5" fill="#8b5030"/>
+                    <ellipse cx="129" cy="60" rx="5" ry="8.5" fill="#8b5030"/>
+                    <!-- White AirPod -->
+                    <circle cx="71" cy="62" r="3" fill="#ffffff"/>
+                    <line x1="71" y1="62" x2="69" y2="69" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Tapered Face -->
+                    <path d="M72 34 Q72 20 100 20 Q128 20 128 34 L125 63 Q122 86 100 92 Q78 86 75 63 Z" fill="url(#wSkin)"/>
+
+                    <!-- Tall Curly Hair -->
+                    <g fill="#121216">
+                        <circle cx="77" cy="22" r="9"/>
+                        <circle cx="88" cy="13" r="10.5"/>
+                        <circle cx="100" cy="10" r="11"/>
+                        <circle cx="112" cy="13" r="10.5"/>
+                        <circle cx="123" cy="22" r="9"/>
+                        <circle cx="74" cy="31" r="6.5"/>
+                        <circle cx="126" cy="31" r="6.5"/>
+                        <circle cx="92" cy="22" r="9"/>
+                        <circle cx="108" cy="22" r="9"/>
                     </g>
-                    <!-- Eyebrows -->
-                    <path d="M74 47 Q80 44 85 47" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                    <path d="M95 47 Q100 44 106 47" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                    <!-- Eyes -->
-                    <circle cx="80" cy="53" r="3" fill="#0f172a"/>
-                    <circle cx="100" cy="53" r="3" fill="#0f172a"/>
-                    <circle cx="81" cy="52" r="1" fill="#fff"/>
-                    <circle cx="101" cy="52" r="1" fill="#fff"/>
-                    <!-- Mustache & Chin Beard -->
-                    <path d="M81 64 Q90 61 99 64" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                    <path d="M85 77 Q90 81 95 77" stroke="#18181b" stroke-width="3" stroke-linecap="round" fill="none"/>
-                    <!-- Smile -->
-                    <path d="M81 67 Q90 74 99 67" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                    <!-- Eyebrows & Eyes -->
+                    <path d="M81 43 Q88 39 95 42" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M105 42 Q112 39 119 43" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="88" cy="52" rx="5.2" ry="4" fill="#f8fafc"/>
+                    <ellipse cx="112" cy="52" rx="5.2" ry="4" fill="#f8fafc"/>
+                    <circle cx="88" cy="52" r="2.6" fill="#0f172a"/>
+                    <circle cx="112" cy="52" r="2.6" fill="#0f172a"/>
+                    <circle cx="89.2" cy="50.8" r="0.9" fill="#ffffff"/>
+                    <circle cx="113.2" cy="50.8" r="0.9" fill="#ffffff"/>
+
+                    <!-- Signature Rectangular Blue-Light Glasses -->
+                    <rect x="76" y="45" width="21" height="14" rx="3.5" fill="url(#wLens)" stroke="#0f172a" stroke-width="2.2"/>
+                    <rect x="103" y="45" width="21" height="14" rx="3.5" fill="url(#wLens)" stroke="#0f172a" stroke-width="2.2"/>
+                    <line x1="97" y1="50" x2="103" y2="50" stroke="#0f172a" stroke-width="2.2"/>
+                    <line x1="72" y1="49" x2="76" y2="49" stroke="#0f172a" stroke-width="1.8"/>
+                    <line x1="124" y1="49" x2="128" y2="49" stroke="#0f172a" stroke-width="1.8"/>
+
+                    <!-- Nose, Mustache, Smile & Chin Goatee -->
+                    <path d="M100 50 L98 64 Q100 66.5 103 64" stroke="#703e22" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <path d="M89 70 Q100 67 111 70" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M91 74 Q100 81 109 74" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <path d="M94 85 Q100 90 106 85" stroke="#18181b" stroke-width="3" stroke-linecap="round" fill="none"/>
                 </g>
 
-                <!-- Front / Right Arm (waves & opens door) -->
+                <!-- Front / Right Arm + Open Waving Hand with Fingers -->
                 <g class="char-arm char-arm-right">
-                    <path d="M124 106 C138 126, 142 152, 136 174" stroke="#f1f5f9" stroke-width="16" stroke-linecap="round" fill="none"/>
-                    <circle cx="136" cy="177" r="7.5" fill="url(#skinGrad)"/>
+                    <path d="M136 114 C152 134, 156 158, 150 180" stroke="url(#wJacket)" stroke-width="18" stroke-linecap="round" fill="none"/>
+                    <!-- Palm + Thumb + 4 Fingers -->
+                    <g class="char-wave-hand">
+                        <ellipse cx="150" cy="186" rx="7.5" ry="9" fill="url(#wSkin)"/>
+                        <!-- Thumb -->
+                        <path d="M143 184 L137 179" stroke="url(#wSkin)" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Fingers -->
+                        <path d="M146 193 L144 203" stroke="url(#wSkin)" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M150 194 L150 205" stroke="url(#wSkin)" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M154 193 L156 203" stroke="url(#wSkin)" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M157 190 L161 198" stroke="url(#wSkin)" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
                 </g>
             </svg>
             <div class="walker-shadow"></div>
@@ -1120,7 +1144,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14"></script>
 </body>
 </html>
 

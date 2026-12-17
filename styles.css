@@ -174,6 +174,7 @@ body{
 }
 .portal-scanner {
   position: absolute;
+  top: 22%;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -323,7 +324,14 @@ body{
   transition: transform .3s ease;
 }
 .door-intro.approaching .char-arm-right {
-  animation: arm-wave .45s ease-in-out infinite alternate;
+  animation: arm-wave .42s ease-in-out infinite alternate;
+}
+.char-wave-hand {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+.door-intro.approaching .char-wave-hand {
+  animation: hand-flutter .28s ease-in-out infinite alternate;
 }
 .door-intro.opening .walker-svg {
   animation: walker-bob .45s ease-in-out infinite alternate;
@@ -335,8 +343,12 @@ body{
   animation: leg-swing-b .45s ease-in-out infinite alternate;
 }
 @keyframes arm-wave {
-  0%   { transform: rotate(-110deg); }
-  100% { transform: rotate(-145deg); }
+  0%   { transform: rotate(-118deg); }
+  100% { transform: rotate(-142deg); }
+}
+@keyframes hand-flutter {
+  0%   { transform: rotate(-12deg); }
+  100% { transform: rotate(14deg); }
 }
 .walker-shadow {
   width: 96px;
