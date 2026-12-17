@@ -8,26 +8,164 @@
     <meta property="og:title" content="Eyosias Befirdu | Full-Stack Developer & AI Engineer">
     <meta property="og:description" content="Portfolio of Eyosias Befirdu — Full-Stack Developer & AI/ML Engineer at INSA, Ethiopia. Specializing in Python, React, Computer Vision, and AWS.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/photo1.jpg">
+    <meta property="og:image" content="https://eyosias-befirdu.vercel.app/assets/photo1.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Eyosias Befirdu | Full-Stack Developer & AI Engineer">
     <meta name="twitter:description" content="Portfolio showcasing full-stack development and AI/ML engineering expertise">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%236366f1'%3EE.%3C/text%3E%3C/svg%3E">
     <title>Eyosias Befirdu Lemma | Full-Stack Developer & AI Engineer</title>
     <meta name="description" content="Portfolio of Eyosias Befirdu Lemma — Full-Stack Developer & AI/ML Engineer at INSA, Ethiopia.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body class="dark-mode">
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <!-- Cybernetic Iris Portal Entrance -->
+    <div class="door-intro" id="door-intro" aria-label="Welcome entrance">
+        <div class="door-ambient"></div>
+        <div class="portal-stars"></div>
+        <div class="portal-floor"></div>
+
+        <div class="portal-stage">
+            <div class="portal-outer-ring"></div>
+            <div class="portal-mid-ring"></div>
+            <div class="portal-core-glow"></div>
+            <div class="portal-shockwave"></div>
+
+            <!-- 8 Mechanical Iris Blades -->
+            <div class="portal-iris">
+                <div class="iris-blade" style="--i:0"></div>
+                <div class="iris-blade" style="--i:1"></div>
+                <div class="iris-blade" style="--i:2"></div>
+                <div class="iris-blade" style="--i:3"></div>
+                <div class="iris-blade" style="--i:4"></div>
+                <div class="iris-blade" style="--i:5"></div>
+                <div class="iris-blade" style="--i:6"></div>
+                <div class="iris-blade" style="--i:7"></div>
+            </div>
+
+            <div class="portal-scanner" id="portal-scanner">
+                <span class="scanner-ring"></span>
+                <span class="scanner-label">WELCOME</span>
+            </div>
+        </div>
+
+        <div class="door-walker" id="door-walker">
+            <div class="walker-speech" id="walker-speech">Hey! Glad you stopped by.</div>
+            <svg class="walker-svg" viewBox="0 0 180 280" width="170" height="260" aria-hidden="true">
+                <defs>
+                    <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c67848"/>
+                        <stop offset="100%" stop-color="#9e562c"/>
+                    </linearGradient>
+                    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#b87b56"/>
+                        <stop offset="100%" stop-color="#9b603e"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Back / Left Arm -->
+                <g class="char-arm char-arm-left">
+                    <path d="M56 106 C42 126, 38 152, 44 174" stroke="#f1f5f9" stroke-width="16" stroke-linecap="round" fill="none"/>
+                    <circle cx="44" cy="177" r="7.5" fill="url(#skinGrad)"/>
+                </g>
+
+                <!-- Back / Left Leg -->
+                <g class="char-leg char-leg-left">
+                    <path d="M76 184 L68 242" stroke="#1e293b" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M62 246 L78 246" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M60 250 L80 250" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Front / Right Leg -->
+                <g class="char-leg char-leg-right">
+                    <path d="M104 184 L112 242" stroke="#0f172a" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M106 246 L124 246" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M104 250 L126 250" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Torso: Varsity Jacket + Dark Shirt + Silver Chain -->
+                <g class="char-torso">
+                    <!-- Jacket Body -->
+                    <path d="M56 102 C56 92, 124 92, 124 102 L120 186 C120 190, 60 190, 60 186 Z" fill="url(#jacketGrad)"/>
+                    <!-- Dark Inner T-Shirt -->
+                    <path d="M77 96 L103 96 L100 186 L80 186 Z" fill="#0f172a"/>
+                    <!-- Jacket Collar Stripes -->
+                    <path d="M74 96 Q90 108 106 96" stroke="#f8fafc" stroke-width="3.5" fill="none"/>
+                    <!-- Silver Chain & Cross -->
+                    <path d="M81 99 Q90 122 99 99" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+                    <line x1="90" y1="111" x2="90" y2="121" stroke="#f8fafc" stroke-width="2"/>
+                    <line x1="87" y1="114" x2="93" y2="114" stroke="#f8fafc" stroke-width="2"/>
+                    <!-- Jacket Buttons -->
+                    <circle cx="98" cy="134" r="2.5" fill="#1e293b"/>
+                    <circle cx="98" cy="154" r="2.5" fill="#1e293b"/>
+                    <circle cx="98" cy="174" r="2.5" fill="#1e293b"/>
+                </g>
+
+                <!-- Head & Curly Hair & Smile & Earbud -->
+                <g class="char-head">
+                    <!-- Neck -->
+                    <rect x="81" y="76" width="18" height="22" rx="8" fill="url(#skinGrad)"/>
+                    <!-- Ears -->
+                    <ellipse cx="64" cy="58" rx="5" ry="8" fill="#9b603e"/>
+                    <ellipse cx="116" cy="58" rx="5" ry="8" fill="#9b603e"/>
+                    <!-- White Earbud -->
+                    <circle cx="64" cy="60" r="3.2" fill="#ffffff"/>
+                    <line x1="64" y1="60" x2="62" y2="67" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Face -->
+                    <rect x="66" y="28" width="48" height="54" rx="22" fill="url(#skinGrad)"/>
+                    <!-- Curly Hair -->
+                    <g fill="#18181b">
+                        <circle cx="70" cy="28" r="10"/>
+                        <circle cx="82" cy="21" r="11"/>
+                        <circle cx="96" cy="20" r="11"/>
+                        <circle cx="109" cy="27" r="10"/>
+                        <circle cx="66" cy="37" r="7"/>
+                        <circle cx="114" cy="37" r="7"/>
+                        <circle cx="90" cy="24" r="10"/>
+                    </g>
+                    <!-- Eyebrows -->
+                    <path d="M74 47 Q80 44 85 47" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <path d="M95 47 Q100 44 106 47" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <!-- Eyes -->
+                    <circle cx="80" cy="53" r="3" fill="#0f172a"/>
+                    <circle cx="100" cy="53" r="3" fill="#0f172a"/>
+                    <circle cx="81" cy="52" r="1" fill="#fff"/>
+                    <circle cx="101" cy="52" r="1" fill="#fff"/>
+                    <!-- Mustache & Chin Beard -->
+                    <path d="M81 64 Q90 61 99 64" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M85 77 Q90 81 95 77" stroke="#18181b" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <!-- Smile -->
+                    <path d="M81 67 Q90 74 99 67" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <!-- Front / Right Arm (waves & opens door) -->
+                <g class="char-arm char-arm-right">
+                    <path d="M124 106 C138 126, 142 152, 136 174" stroke="#f1f5f9" stroke-width="16" stroke-linecap="round" fill="none"/>
+                    <circle cx="136" cy="177" r="7.5" fill="url(#skinGrad)"/>
+                </g>
+            </svg>
+            <div class="walker-shadow"></div>
+        </div>
+
+        <div class="door-caption">
+            <span class="door-badge">Welcome</span>
+            <h2 class="door-title">Eyosias Befirdu</h2>
+            <p class="door-sub">Full-Stack Developer &amp; AI Engineer</p>
+        </div>
+
+        <button type="button" class="door-skip-btn" id="door-skip-btn">Skip Intro →</button>
+    </div>
 
     <!-- Theme Toggle -->
     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <span class="theme-icon sun">☀️</span>
-        <span class="theme-icon moon">🌙</span>
+        <span class="theme-icon sun" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </span>
+        <span class="theme-icon moon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
     </button>
 
     <!-- Back to Top Ring -->
@@ -50,21 +188,20 @@
     <!-- Currently Building Ticker -->
     <div class="ticker-wrap">
         <div class="ticker-inner">
-            <span>🔨 Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
-            <span>🚀 Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
-            <span>📚 Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
-            <span>🎯 Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
-            <span>🔨 Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
-            <span>🚀 Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
-            <span>📚 Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
-            <span>🎯 Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
+            <span>Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
+            <span>Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
+            <span>Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
+            <span>Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
+            <span>Currently Building: AI-Powered Portfolio API &nbsp;·&nbsp;</span>
+            <span>Deploying: Computer Vision Pipeline on AWS &nbsp;·&nbsp;</span>
+            <span>Learning: LangChain + Vector Databases &nbsp;·&nbsp;</span>
+            <span>Open to: Full-Stack &amp; AI/ML Roles &nbsp;·&nbsp;</span>
         </div>
     </div>
 
     <!-- Easter Egg Modal -->
     <div class="easter-egg-modal" id="easter-modal">
         <div class="easter-content glass">
-            <div class="easter-icon">🎉</div>
             <h3>You found the secret!</h3>
             <p>↑↑↓↓←→←→BA — classic Konami Code.<br>You clearly have great taste. Let's work together!</p>
             <a href="mailto:eyosibef@gmail.com" class="btn btn-primary">Hire Me Now</a>
@@ -74,9 +211,6 @@
 
     <!-- Particle Canvas -->
     <canvas id="particle-canvas"></canvas>
-
-    <!-- AI Neural Network Canvas (hero background layer) -->
-    <canvas id="neural-canvas"></canvas>
 
     <!-- Background Glows -->
     <div class="glow glow-1"></div>
@@ -96,7 +230,7 @@
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#certifications">Certs</a>
-                <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                <button type="button" class="btn btn-outline" data-open-chat>Let's Chat</button>
                 <a href="assets/Eyosias-CV.pdf" download class="btn btn-cv" aria-label="Download CV">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     CV
@@ -110,14 +244,9 @@
         <section id="hero" class="hero">
             <div class="container hero-container">
                 <div class="hero-content">
-                    <div class="ai-greeting fade-up" id="ai-greeting">
-                        <span class="ai-greeting-icon">🤖</span>
-                        <span id="ai-greeting-text">Good day, visitor!</span>
-                        <span class="ai-tag">AI</span>
-                    </div>
                     <span class="badge fade-up">
                         <span class="badge-dot"></span>
-                        Available for new opportunities
+                        Open to new opportunities
                     </span>
                     <h1 class="hero-title fade-up" style="animation-delay:0.1s">
                         Hi, I'm<br>
@@ -129,7 +258,7 @@
                     <p class="hero-subtitle fade-up" style="animation-delay:0.3s">
                         Full-Stack Developer &amp; AI/ML Engineer at
                         <strong class="highlight">INSA Ethiopia</strong>.
-                        I craft scalable web apps and intelligent systems that solve real problems.
+                        I build reliable web apps and computer vision systems — from training the models to shipping the backend and UI.
                     </p>
                     <div class="hero-actions fade-up" style="animation-delay:0.4s">
                         <a href="#projects" class="btn btn-primary">
@@ -159,43 +288,192 @@
                 </div>
 
                 <div class="hero-visual fade-up" style="animation-delay:0.5s">
-                    <!-- Glow spotlight behind photo -->
                     <div class="photo-spotlight"></div>
 
-                    <!-- Outer orbit ring with dots -->
-                    <div class="orbit-ring">
-                        <div class="orbit-dot od-1"><span>⚡</span></div>
-                        <div class="orbit-dot od-2"><span>🧠</span></div>
-                        <div class="orbit-dot od-3"><span>☁️</span></div>
-                        <div class="orbit-dot od-4"><span>🔥</span></div>
-                    </div>
+                    <div class="hero-stage glass" id="hero-stage" role="button" tabindex="0" aria-label="Interactive animated character — click to wave">
+                        <div class="stage-grid"></div>
+                        <div class="stage-glow"></div>
 
-                    <!-- Hexagonal photo frame -->
-                    <div class="hex-frame tilt-element">
-                        <div class="hex-border"></div>
-                        <div class="hex-inner">
-                            <div class="image-slider">
-                                <img src="assets/photo1.jpg" alt="Eyosias 1" class="slider-img active">
-                                <img src="assets/photo2.jpg" alt="Eyosias 2" class="slider-img">
-                                <img src="assets/photo3.jpg" alt="Eyosias 3" class="slider-img">
-                                <img src="assets/photo4.jpg" alt="Eyosias 4" class="slider-img">
-                                <img src="assets/photo5.jpg" alt="Eyosias 5" class="slider-img">
-                            </div>
-                            <div class="hex-overlay"></div>
+                        <div class="stage-status-pill" id="stage-status-pill">
+                            <span class="status-pulse"></span>
+                            <span id="stage-status-text">Building AI Vision</span>
                         </div>
-                        <!-- Photo dot indicators -->
-                        <div class="photo-dots">
-                            <span class="photo-dot active" data-idx="0"></span>
-                            <span class="photo-dot" data-idx="1"></span>
-                            <span class="photo-dot" data-idx="2"></span>
-                            <span class="photo-dot" data-idx="3"></span>
-                            <span class="photo-dot" data-idx="4"></span>
+
+                        <svg class="hero-char-svg" viewBox="0 0 260 280" width="260" height="280" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="hSkin" cx="46%" cy="38%" r="58%">
+                                    <stop offset="0%" stop-color="#c98860"/>
+                                    <stop offset="65%" stop-color="#a86843"/>
+                                    <stop offset="100%" stop-color="#7c4729"/>
+                                </radialGradient>
+                                <linearGradient id="hNeckShadow" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#6e3d21"/>
+                                    <stop offset="45%" stop-color="#9e5f3b"/>
+                                    <stop offset="100%" stop-color="#b5744e"/>
+                                </linearGradient>
+                                <linearGradient id="hJacket" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#273244"/>
+                                    <stop offset="50%" stop-color="#141c2b"/>
+                                    <stop offset="100%" stop-color="#090d16"/>
+                                </linearGradient>
+                                <linearGradient id="hTee" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#e2c2a0"/>
+                                    <stop offset="100%" stop-color="#b8926c"/>
+                                </linearGradient>
+                                <linearGradient id="hLens" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="rgba(56,189,248,0.34)"/>
+                                    <stop offset="55%" stop-color="rgba(99,102,241,0.16)"/>
+                                    <stop offset="100%" stop-color="rgba(14,165,233,0.1)"/>
+                                </linearGradient>
+                                <linearGradient id="hScreen" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#ec4899"/>
+                                </linearGradient>
+                                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.45"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Floating Holographic Code Screens -->
+                            <g class="holo-chip holo-chip-left">
+                                <rect x="10" y="54" width="66" height="40" rx="8" fill="rgba(15,23,42,0.88)" stroke="rgba(99,102,241,0.55)" stroke-width="1.2"/>
+                                <line x1="18" y1="67" x2="52" y2="67" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="18" y1="76" x2="64" y2="76" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="18" y1="85" x2="42" y2="85" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <g class="holo-chip holo-chip-right">
+                                <rect x="184" y="42" width="66" height="42" rx="8" fill="rgba(15,23,42,0.88)" stroke="rgba(236,72,153,0.55)" stroke-width="1.2"/>
+                                <circle cx="202" cy="63" r="9" fill="none" stroke="#14b8a6" stroke-width="2"/>
+                                <path d="M198 63 L201 66 L207 59" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <line x1="216" y1="59" x2="238" y2="59" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+                                <line x1="216" y1="67" x2="232" y2="67" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Character Body: Black Bomber Jacket + Beige Tee + Silver Chain -->
+                            <g class="hero-char-body">
+                                <path d="M60 246 C60 176, 90 158, 130 158 C170 158, 200 176, 200 246 Z" fill="url(#hJacket)"/>
+                                <!-- Shoulder Rim Light -->
+                                <path d="M66 218 C72 182, 92 164, 110 160" stroke="rgba(165,180,252,0.22)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M194 218 C188 182, 168 164, 150 160" stroke="rgba(236,72,153,0.18)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <!-- Beige Crew-Neck Tee with Fold Shading -->
+                                <path d="M104 160 L156 160 L150 228 L110 228 Z" fill="url(#hTee)"/>
+                                <path d="M122 184 Q130 192 138 184" stroke="rgba(120,80,45,0.28)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <!-- Bomber Collar & Zipper -->
+                                <path d="M102 158 Q106 184 112 222" stroke="#334155" stroke-width="3.2" fill="none"/>
+                                <path d="M158 158 Q154 184 148 222" stroke="#334155" stroke-width="3.2" fill="none"/>
+                                <!-- Silver Chain -->
+                                <path d="M113 160 Q130 184 147 160" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="3 1.5" fill="none" filter="url(#softShadow)"/>
+                            </g>
+
+                            <!-- Head & Face (Realistic Shading + Depth) -->
+                            <g class="hero-char-head" id="hero-char-head">
+                                <!-- Neck with Jaw Cast Shadow -->
+                                <rect x="119" y="135" width="22" height="29" rx="9" fill="url(#hNeckShadow)"/>
+                                <!-- Ears + White Earbud -->
+                                <ellipse cx="97" cy="105" rx="5.5" ry="9.5" fill="#8b5030"/>
+                                <ellipse cx="163" cy="105" rx="5.5" ry="9.5" fill="#8b5030"/>
+                                <circle cx="97" cy="108" r="3.4" fill="#ffffff"/>
+                                <line x1="97" y1="108" x2="94" y2="116" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Angular Tapered Face -->
+                                <path d="M98 76 Q98 58 130 58 Q162 58 162 76 L159 109 Q155 136 130 143 Q105 136 101 109 Z" fill="url(#hSkin)" filter="url(#softShadow)"/>
+                                <!-- Subtle Cheekbone & Forehead Highlights -->
+                                <ellipse cx="114" cy="110" rx="8" ry="4" fill="rgba(255,220,195,0.12)"/>
+                                <ellipse cx="146" cy="110" rx="8" ry="4" fill="rgba(255,220,195,0.12)"/>
+
+                                <!-- Tall Curly Afro Hair with Depth Highlights -->
+                                <g fill="#121216">
+                                    <circle cx="103" cy="58" r="10"/>
+                                    <circle cx="114" cy="46" r="12"/>
+                                    <circle cx="130" cy="42" r="13"/>
+                                    <circle cx="146" cy="46" r="12"/>
+                                    <circle cx="157" cy="58" r="10"/>
+                                    <circle cx="106" cy="49" r="9"/>
+                                    <circle cx="122" cy="39" r="10"/>
+                                    <circle cx="139" cy="39" r="10"/>
+                                    <circle cx="153" cy="50" r="9"/>
+                                    <circle cx="99" cy="69" r="7"/>
+                                    <circle cx="161" cy="69" r="7"/>
+                                    <circle cx="115" cy="58" r="10"/>
+                                    <circle cx="130" cy="56" r="11"/>
+                                    <circle cx="145" cy="58" r="10"/>
+                                </g>
+                                <!-- Hair Curl Highlights -->
+                                <g fill="rgba(255,255,255,0.08)">
+                                    <circle cx="118" cy="43" r="4"/>
+                                    <circle cx="133" cy="40" r="4.5"/>
+                                    <circle cx="145" cy="45" r="3.5"/>
+                                </g>
+
+                                <!-- Arched Eyebrows -->
+                                <path d="M107 85 Q116 80 124 84" stroke="#18181b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                <path d="M136 84 Q144 80 153 85" stroke="#18181b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+                                <!-- Eyes (Iris + Pupil + Corneal Glint) -->
+                                <g class="hero-eyes">
+                                    <ellipse cx="115" cy="96" rx="6.5" ry="4.8" fill="#f8fafc"/>
+                                    <ellipse cx="145" cy="96" rx="6.5" ry="4.8" fill="#f8fafc"/>
+                                    <circle class="hero-pupil" cx="115" cy="96" r="3.4" fill="#3b2314"/>
+                                    <circle class="hero-pupil" cx="145" cy="96" r="3.4" fill="#3b2314"/>
+                                    <circle class="hero-pupil" cx="115" cy="96" r="1.8" fill="#090d16"/>
+                                    <circle class="hero-pupil" cx="145" cy="96" r="1.8" fill="#090d16"/>
+                                    <circle class="hero-pupil-glint" cx="116.5" cy="94.5" r="1.1" fill="#ffffff"/>
+                                    <circle class="hero-pupil-glint" cx="146.5" cy="94.5" r="1.1" fill="#ffffff"/>
+                                </g>
+
+                                <!-- Signature Rectangular Blue-Light Glasses -->
+                                <g class="hero-glasses">
+                                    <rect x="101" y="87" width="25" height="17" rx="4" fill="url(#hLens)" stroke="#0f172a" stroke-width="2.4"/>
+                                    <rect x="134" y="87" width="25" height="17" rx="4" fill="url(#hLens)" stroke="#0f172a" stroke-width="2.4"/>
+                                    <line x1="126" y1="93" x2="134" y2="93" stroke="#0f172a" stroke-width="2.4"/>
+                                    <line x1="97" y1="92" x2="101" y2="92" stroke="#0f172a" stroke-width="2"/>
+                                    <line x1="159" y1="92" x2="163" y2="92" stroke="#0f172a" stroke-width="2"/>
+                                    <!-- Lens Glare -->
+                                    <line class="lens-glare" x1="106" y1="101" x2="114" y2="90" stroke="rgba(255,255,255,0.38)" stroke-width="1.6" stroke-linecap="round"/>
+                                    <line class="lens-glare" x1="139" y1="101" x2="147" y2="90" stroke="rgba(255,255,255,0.38)" stroke-width="1.6" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Nose Bridge Highlight & Tip Shadow -->
+                                <path d="M130 92 L129 107" stroke="rgba(255,220,195,0.28)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M127 110 Q130 113.5 134 110" stroke="#703e22" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+                                <!-- Neat Mustache, Natural Smile & Chin Goatee -->
+                                <path d="M117 117 Q130 113 143 117" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                                <path d="M119 122 Q130 130 141 122" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                                <path d="M121 126 Q130 131 139 126" stroke="#7c422a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                                <path d="M123 135 Q130 141 137 135" stroke="#18181b" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                            </g>
+
+                            <!-- Right Arm (waves on click) -->
+                            <g class="hero-wave-arm" id="hero-wave-arm">
+                                <path d="M192 194 C214 176, 224 148, 218 124" stroke="#1f2937" stroke-width="18" stroke-linecap="round" fill="none"/>
+                                <circle cx="218" cy="120" r="9" fill="url(#hSkin)"/>
+                            </g>
+
+                            <!-- Laptop / Holographic Deck -->
+                            <g class="hero-laptop">
+                                <polygon points="74,218 186,218 176,262 84,262" fill="#0f172a" stroke="url(#hScreen)" stroke-width="2"/>
+                                <line x1="100" y1="234" x2="152" y2="234" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round"/>
+                                <line x1="104" y1="244" x2="160" y2="244" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round"/>
+                                <rect x="64" y="262" width="132" height="7" rx="3.5" fill="#334155"/>
+                            </g>
+
+                            <!-- Typing Hands -->
+                            <circle class="hero-hand hero-hand-l" cx="102" cy="258" r="8" fill="url(#hSkin)"/>
+                            <circle class="hero-hand hero-hand-r" cx="158" cy="258" r="8" fill="url(#hSkin)"/>
+                        </svg>
+
+                        <div class="stage-tech-pills">
+                            <span>Python</span><span>FastAPI</span><span>Computer Vision</span><span>React</span>
                         </div>
                     </div>
 
                     <!-- Floating info cards -->
                     <div class="info-card ic-top glass">
-                        <div class="ic-icon">🏆</div>
+                        <div class="ic-icon" aria-hidden="true">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        </div>
                         <div class="ic-text">
                             <strong>4+ Years</strong>
                             <span>Experience</span>
@@ -203,7 +481,9 @@
                     </div>
 
                     <div class="info-card ic-right glass">
-                        <div class="ic-icon">🤖</div>
+                        <div class="ic-icon" aria-hidden="true">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                        </div>
                         <div class="ic-text">
                             <strong>AI Engineer</strong>
                             <span>Computer Vision</span>
@@ -211,16 +491,14 @@
                     </div>
 
                     <div class="info-card ic-bottom glass">
-                        <div class="ic-icon">☁️</div>
+                        <div class="ic-icon" aria-hidden="true">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        </div>
                         <div class="ic-text">
                             <strong>AWS Certified</strong>
                             <span>Cloud Practitioner</span>
                         </div>
                     </div>
-
-                    <!-- Decorative corner elements -->
-                    <div class="deco-corner dc-tl"></div>
-                    <div class="deco-corner dc-br"></div>
                 </div>
             </div>
             <a href="#about" class="scroll-indicator" aria-label="Scroll to about">
@@ -256,9 +534,9 @@
                 </div>
                 <div class="about-grid">
                     <div class="about-text reveal">
-                        <p>I'm <strong>Eyosias Befirdu Lemma</strong>, a full-stack developer and AI/ML engineer based in <strong>Addis Ababa, Ethiopia</strong>. I graduated with a Bachelor of Science in Information Science from <strong>Haramaya University</strong> in 2024.</p>
-                        <p>Currently at the <strong>Information Network Security Administration (INSA)</strong>, I build secure national-level systems, develop AI-powered computer vision tools, and architect scalable web applications.</p>
-                        <p>I'm passionate about turning complex problems into elegant solutions — whether that means designing a fluid UI, training a neural network, or optimising a backend pipeline for performance.</p>
+                        <p>I'm <strong>Eyosias Befirdu Lemma</strong>, a software and AI/ML engineer living in <strong>Addis Ababa, Ethiopia</strong>. I graduated in Information Science from <strong>Haramaya University</strong> in 2024.</p>
+                        <p>At the <strong>Information Network Security Administration (INSA)</strong>, I work on internal web platforms and real-time computer vision tools — handling everything from data prep and model training to APIs and deployment.</p>
+                        <p>Outside of work, I enjoy experimenting with new Python frameworks, tightening up UI details, and building practical tools that actually get used.</p>
                         <div class="about-tags">
                             <span>Open to remote roles</span>
                             <span>Full-Stack</span>
@@ -272,7 +550,7 @@
                             <p class="stat-label">Years Experience</p>
                         </div>
                         <div class="stat-card glass">
-                            <h3 class="stat-number counter" data-target="20" data-suffix="+">0</h3>
+                            <h3 class="stat-number counter" data-target="6" data-suffix="+">0</h3>
                             <p class="stat-label">Projects Built</p>
                         </div>
                         <div class="stat-card glass">
@@ -347,8 +625,8 @@
         <section id="skills" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-label">What I Know</span>
-                    <h2 class="section-title">Technical Arsenal</h2>
+                    <span class="section-label">What I Use</span>
+                    <h2 class="section-title">Skills &amp; Tools</h2>
                     <div class="section-line"></div>
                 </div>
                 <div class="skills-grid">
@@ -362,16 +640,6 @@
                             <li>TensorFlow</li><li>PyTorch</li><li>Scikit-Learn</li>
                             <li>Computer Vision</li><li>OpenCV</li><li>Deep Learning</li>
                         </ul>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <span>Computer Vision</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <span>ML Modelling</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="skill-card glass reveal" style="transition-delay:0.1s">
@@ -384,16 +652,6 @@
                             <li>FastAPI</li><li>Django</li><li>Flask</li>
                             <li>REST APIs</li><li>Pandas</li><li>SQLAlchemy</li>
                         </ul>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <span>FastAPI / Django</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <span>Database Design</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="skill-card glass reveal" style="transition-delay:0.2s">
@@ -406,16 +664,6 @@
                             <li>React</li><li>Next.js</li><li>TypeScript</li>
                             <li>Node.js</li><li>PostgreSQL</li><li>TailwindCSS</li>
                         </ul>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <span>React / Next.js</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="87"></div></div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <span>Node / APIs</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="83"></div></div>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="skill-card glass reveal" style="transition-delay:0.3s">
@@ -428,16 +676,6 @@
                             <li>AWS</li><li>Docker</li><li>Linux</li>
                             <li>CI/CD</li><li>Firebase</li><li>Git</li>
                         </ul>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <span>AWS (Certified)</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <span>Docker / Linux</span>
-                                <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -447,15 +685,23 @@
         <section id="projects" class="section bg-alt">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-label">What I've Built</span>
-                    <h2 class="section-title">Selected Works</h2>
+                    <span class="section-label">Work</span>
+                    <h2 class="section-title">Projects</h2>
                     <div class="section-line"></div>
+                </div>
+                <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="ai">AI / ML</button>
+                    <button type="button" class="filter-pill" data-filter="fullstack">Full-Stack</button>
+                    <button type="button" class="filter-pill" data-filter="realtime">Real-Time</button>
                 </div>
                 <div class="projects-grid">
 
-                    <div class="project-card glass reveal">
+                    <div class="project-card glass reveal" data-categories="ai">
                         <div class="project-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.25) 0%,rgba(99,102,241,0.06) 100%)">
-                            <div class="project-img-icon">🧠</div>
+                            <div class="project-img-icon" aria-hidden="true">
+                                <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+                            </div>
                         </div>
                         <div class="project-content">
                             <div class="project-tags"><span>AI</span><span>Python</span><span>Computer Vision</span></div>
@@ -471,9 +717,11 @@
                         </div>
                     </div>
 
-                    <div class="project-card glass reveal" style="transition-delay:0.1s">
+                    <div class="project-card glass reveal" style="transition-delay:0.1s" data-categories="fullstack">
                         <div class="project-img" style="background:linear-gradient(135deg,rgba(20,184,166,0.25) 0%,rgba(20,184,166,0.06) 100%)">
-                            <div class="project-img-icon">🌐</div>
+                            <div class="project-img-icon" aria-hidden="true">
+                                <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
                         </div>
                         <div class="project-content">
                             <div class="project-tags"><span>Full-Stack</span><span>React</span><span>FastAPI</span></div>
@@ -489,9 +737,11 @@
                         </div>
                     </div>
 
-                    <div class="project-card glass reveal" style="transition-delay:0.2s">
+                    <div class="project-card glass reveal" style="transition-delay:0.2s" data-categories="ai realtime">
                         <div class="project-img" style="background:linear-gradient(135deg,rgba(236,72,153,0.25) 0%,rgba(236,72,153,0.06) 100%)">
-                            <div class="project-img-icon">🎯</div>
+                            <div class="project-img-icon" aria-hidden="true">
+                                <svg width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                            </div>
                         </div>
                         <div class="project-content">
                             <div class="project-tags"><span>AI</span><span>Deep Learning</span><span>Real-time</span></div>
@@ -511,6 +761,35 @@
             </div>
         </section>
 
+        <!-- ===================== INTERACTIVE VISION DEMO ===================== -->
+        <section id="ai-demo" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Live Playground</span>
+                    <h2 class="section-title">Try My Vision API</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="vision-demo glass reveal">
+                    <div class="vision-controls">
+                        <p class="vision-intro">Upload any image or pick a sample below to run live FastAPI image analysis (resolution, exposure, edge detail, and dominant color extraction).</p>
+                        <div class="vision-samples">
+                            <button type="button" class="sample-btn" data-sample="assets/photo1.jpg">Sample 1 (Portrait)</button>
+                            <button type="button" class="sample-btn" data-sample="assets/door-photo.jpg">Sample 2 (Outdoor)</button>
+                            <label class="sample-btn upload-btn" for="vision-file">Upload Image</label>
+                            <input type="file" id="vision-file" accept="image/*" hidden>
+                        </div>
+                        <div class="vision-preview-wrap">
+                            <img id="vision-preview" src="assets/photo1.jpg" alt="Selected image for analysis">
+                        </div>
+                        <button type="button" class="btn btn-primary" id="vision-run-btn">Run Vision Analysis</button>
+                    </div>
+                    <div class="vision-results" id="vision-results">
+                        <div class="vr-placeholder">Click <strong>Run Vision Analysis</strong> to inspect live telemetry from <code>POST /api/analyze-image</code>.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ===================== TECH STACK ===================== -->
         <section id="techstack" class="section bg-alt">
             <div class="container">
@@ -520,68 +799,22 @@
                     <div class="section-line"></div>
                 </div>
                 <div class="tech-cloud reveal">
-                    <div class="tech-item" style="--c:#61DAFB"><div class="tech-logo">⚛️</div><span>React</span></div>
-                    <div class="tech-item" style="--c:#000000"><div class="tech-logo">▲</div><span>Next.js</span></div>
-                    <div class="tech-item" style="--c:#3776AB"><div class="tech-logo">🐍</div><span>Python</span></div>
-                    <div class="tech-item" style="--c:#009688"><div class="tech-logo">⚡</div><span>FastAPI</span></div>
-                    <div class="tech-item" style="--c:#092E20"><div class="tech-logo">🎯</div><span>Django</span></div>
-                    <div class="tech-item" style="--c:#EE4C2C"><div class="tech-logo">🔥</div><span>PyTorch</span></div>
-                    <div class="tech-item" style="--c:#FF6F00"><div class="tech-logo">🧠</div><span>TensorFlow</span></div>
-                    <div class="tech-item" style="--c:#2496ED"><div class="tech-logo">🐳</div><span>Docker</span></div>
-                    <div class="tech-item" style="--c:#FF9900"><div class="tech-logo">☁️</div><span>AWS</span></div>
-                    <div class="tech-item" style="--c:#F05032"><div class="tech-logo">🌿</div><span>Git</span></div>
-                    <div class="tech-item" style="--c:#4DB33D"><div class="tech-logo">🍃</div><span>MongoDB</span></div>
-                    <div class="tech-item" style="--c:#336791"><div class="tech-logo">🐘</div><span>PostgreSQL</span></div>
-                    <div class="tech-item" style="--c:#3178C6"><div class="tech-logo">📘</div><span>TypeScript</span></div>
-                    <div class="tech-item" style="--c:#339933"><div class="tech-logo">🟢</div><span>Node.js</span></div>
-                    <div class="tech-item" style="--c:#FFCA28"><div class="tech-logo">🔥</div><span>Firebase</span></div>
-                    <div class="tech-item" style="--c:#02569B"><div class="tech-logo">💙</div><span>Flutter</span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== TESTIMONIALS ===================== -->
-        <section id="testimonials" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label">Social Proof</span>
-                    <h2 class="section-title">What People Say</h2>
-                    <div class="section-line"></div>
-                </div>
-                <div class="testimonials-grid">
-                    <div class="testimonial-card glass reveal">
-                        <div class="quote-icon">"</div>
-                        <p class="testimonial-text">Eyosias demonstrated exceptional skill in building our computer vision pipeline. His ability to translate complex AI requirements into clean, deployable code is impressive.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar" style="background:linear-gradient(135deg,#6366f1,#ec4899)">M</div>
-                            <div>
-                                <strong>Manager, INSA</strong>
-                                <span>Information Network Security Administration</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card glass reveal" style="transition-delay:.1s">
-                        <div class="quote-icon">"</div>
-                        <p class="testimonial-text">A true full-stack developer who bridges frontend elegance with backend robustness. Eyosias consistently delivers high-quality solutions ahead of schedule.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar" style="background:linear-gradient(135deg,#14b8a6,#6366f1)">T</div>
-                            <div>
-                                <strong>Tech Lead</strong>
-                                <span>Software Development Team</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card glass reveal" style="transition-delay:.2s">
-                        <div class="quote-icon">"</div>
-                        <p class="testimonial-text">His deep understanding of machine learning combined with strong communication skills makes Eyosias a rare and valuable asset in any tech team.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar" style="background:linear-gradient(135deg,#ec4899,#f97316)">S</div>
-                            <div>
-                                <strong>Senior Developer</strong>
-                                <span>Haramaya University Alumni</span>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="tech-item" style="--c:#61DAFB"><div class="tech-logo">Rc</div><span>React</span></div>
+                    <div class="tech-item" style="--c:#000000"><div class="tech-logo">Nx</div><span>Next.js</span></div>
+                    <div class="tech-item" style="--c:#3776AB"><div class="tech-logo">Py</div><span>Python</span></div>
+                    <div class="tech-item" style="--c:#009688"><div class="tech-logo">FA</div><span>FastAPI</span></div>
+                    <div class="tech-item" style="--c:#092E20"><div class="tech-logo">Dj</div><span>Django</span></div>
+                    <div class="tech-item" style="--c:#EE4C2C"><div class="tech-logo">PT</div><span>PyTorch</span></div>
+                    <div class="tech-item" style="--c:#FF6F00"><div class="tech-logo">TF</div><span>TensorFlow</span></div>
+                    <div class="tech-item" style="--c:#2496ED"><div class="tech-logo">Dk</div><span>Docker</span></div>
+                    <div class="tech-item" style="--c:#FF9900"><div class="tech-logo">AWS</div><span>AWS</span></div>
+                    <div class="tech-item" style="--c:#F05032"><div class="tech-logo">Git</div><span>Git</span></div>
+                    <div class="tech-item" style="--c:#4DB33D"><div class="tech-logo">Mg</div><span>MongoDB</span></div>
+                    <div class="tech-item" style="--c:#336791"><div class="tech-logo">PG</div><span>PostgreSQL</span></div>
+                    <div class="tech-item" style="--c:#3178C6"><div class="tech-logo">TS</div><span>TypeScript</span></div>
+                    <div class="tech-item" style="--c:#339933"><div class="tech-logo">Nd</div><span>Node.js</span></div>
+                    <div class="tech-item" style="--c:#FFCA28"><div class="tech-logo">Fb</div><span>Firebase</span></div>
+                    <div class="tech-item" style="--c:#02569B"><div class="tech-logo">Fl</div><span>Flutter</span></div>
                 </div>
             </div>
         </section>
@@ -596,7 +829,9 @@
                 </div>
                 <div class="certs-grid">
                     <div class="cert-card glass reveal">
-                        <div class="cert-icon" style="background:rgba(255,153,0,0.12);color:#ff9900">☁️</div>
+                        <div class="cert-icon" style="background:rgba(255,153,0,0.12);color:#ff9900" aria-hidden="true">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        </div>
                         <div class="cert-body">
                             <h3>AWS Certified Cloud Practitioner</h3>
                             <p>Amazon Web Services</p>
@@ -604,7 +839,9 @@
                         <div class="cert-badge">Verified</div>
                     </div>
                     <div class="cert-card glass reveal" style="transition-delay:0.1s">
-                        <div class="cert-icon" style="background:rgba(99,102,241,0.12);color:#6366f1">🎓</div>
+                        <div class="cert-icon" style="background:rgba(99,102,241,0.12);color:#6366f1" aria-hidden="true">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </div>
                         <div class="cert-body">
                             <h3>Entrepreneurship</h3>
                             <p>Haramaya University</p>
@@ -612,7 +849,9 @@
                         <div class="cert-badge">Completed</div>
                     </div>
                     <div class="cert-card glass reveal" style="transition-delay:0.2s">
-                        <div class="cert-icon" style="background:rgba(20,184,166,0.12);color:#14b8a6">💼</div>
+                        <div class="cert-icon" style="background:rgba(20,184,166,0.12);color:#14b8a6" aria-hidden="true">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
                         <div class="cert-body">
                             <h3>Employability Skills</h3>
                             <p>Dereja</p>
@@ -706,30 +945,30 @@
                         <h3 class="blog-title">How I Built a Real-Time Object Detection System at INSA</h3>
                         <p class="blog-excerpt">From data collection to deployment — the complete story of building a computer vision pipeline that runs at 30fps on edge hardware.</p>
                         <div class="blog-meta">
-                            <span>📅 August 2026</span>
-                            <span>⏱ 5 min read</span>
+                            <span>August 2026</span>
+                            <span>5 min read</span>
                         </div>
-                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        <button type="button" class="blog-link" data-article="0">Read Article →</button>
                     </article>
                     <article class="blog-card glass reveal" style="transition-delay:.1s">
                         <div class="blog-tag" style="background:rgba(20,184,166,.12);color:#14b8a6;border-color:rgba(20,184,166,.25)">Full-Stack</div>
                         <h3 class="blog-title">FastAPI vs Django: What I Actually Use at Work</h3>
                         <p class="blog-excerpt">A practical comparison after using both in production. When to choose each, performance benchmarks, and the gotchas nobody tells you about.</p>
                         <div class="blog-meta">
-                            <span>📅 July 2026</span>
-                            <span>⏱ 4 min read</span>
+                            <span>July 2026</span>
+                            <span>4 min read</span>
                         </div>
-                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        <button type="button" class="blog-link" data-article="1">Read Article →</button>
                     </article>
                     <article class="blog-card glass reveal" style="transition-delay:.2s">
                         <div class="blog-tag" style="background:rgba(236,72,153,.12);color:#ec4899;border-color:rgba(236,72,153,.25)">Career</div>
                         <h3 class="blog-title">Getting AWS Certified as a Self-Taught Developer in Ethiopia</h3>
                         <p class="blog-excerpt">My study plan, free resources, and the mindset shifts that helped me pass the AWS Cloud Practitioner exam on the first try.</p>
                         <div class="blog-meta">
-                            <span>📅 June 2026</span>
-                            <span>⏱ 6 min read</span>
+                            <span>June 2026</span>
+                            <span>6 min read</span>
                         </div>
-                        <a href="#" class="blog-link">Read more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        <button type="button" class="blog-link" data-article="2">Read Article →</button>
                     </article>
                 </div>
             </div>
@@ -741,8 +980,8 @@
                 <div class="contact-wrapper glass reveal">
                     <div class="contact-info">
                         <span class="section-label">Get In Touch</span>
-                        <h2>Let's build something <span class="gradient-text">amazing</span> together.</h2>
-                        <p>I'm open to new opportunities, collaborations, or just a good conversation about tech. Drop me a message and I'll get back to you.</p>
+                        <h2>Want to work together or just <span class="gradient-text">say hello?</span></h2>
+                        <p>I'm open to full-time roles, freelance projects, and good conversations about tech. Send me a message and I'll reply as soon as I can.</p>
                         <div class="contact-details">
                             <a href="mailto:eyosibef@gmail.com" class="contact-detail-item">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -779,16 +1018,8 @@
                             <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
                         </div>
                         <div class="form-group">
-                            <label for="message">Message
-                                <span class="sentiment-label" id="sentiment-label"></span>
-                            </label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                            <div class="sentiment-bar-wrap" id="sentiment-bar-wrap">
-                                <div class="sentiment-track">
-                                    <div class="sentiment-fill" id="sentiment-fill"></div>
-                                </div>
-                                <div class="sentiment-tags" id="sentiment-tags"></div>
-                            </div>
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" maxlength="5000" placeholder="Tell me about your project..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary w-full">
                             <span class="btn-text">Send Message</span>
@@ -805,8 +1036,7 @@
             <a href="#hero" class="logo">Eyosias<span>.</span></a>
             <p>&copy; 2026 Eyosias Befirdu Lemma &mdash; Full-Stack Developer &amp; AI Engineer</p>
             <div class="visitor-counter" id="visitor-counter">
-                <span class="vc-icon">👁</span>
-                <span>You are visitor <strong id="vc-num">…</strong></span>
+                <span>Visitors: <strong id="vc-num">…</strong></span>
             </div>
             <div class="footer-links">
                 <a href="https://github.com/Eyosias-befirdu" target="_blank" rel="noopener">GitHub</a>
@@ -816,37 +1046,69 @@
         </div>
     </footer>
 
-    <!-- ===================== CHATBOT WIDGET ===================== -->
+    <!-- ===================== CHATBOT WIDGET (AI FAQ) ===================== -->
     <div class="chat-widget" id="chat-widget">
-        <button class="chat-toggle" id="chat-toggle" aria-label="Open chat">
-            <span class="chat-icon-open">💬</span>
+        <button class="chat-toggle" id="chat-toggle" aria-label="Open AI chat">
+            <span class="chat-icon-open" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
             <span class="chat-icon-close">✕</span>
             <span class="chat-notif">1</span>
         </button>
-        <div class="chat-box glass" id="chat-box">
+        <div class="chat-box glass" id="chat-box" role="dialog" aria-label="AI Assistant">
             <div class="chat-header">
-                <div class="chat-avatar">🤖</div>
-                <div>
+                <div class="chat-avatar">AI</div>
+                <div class="chat-header-info">
                     <strong>Ask Eyosias</strong>
                     <span class="chat-status"><span class="chat-online-dot"></span>AI Assistant · Online</span>
                 </div>
+                <button type="button" class="chat-close-btn" id="chat-close-btn" aria-label="Close chat">✕</button>
             </div>
             <div class="chat-messages" id="chat-messages">
                 <div class="chat-msg bot">
-                    <span>Hey! 👋 I'm Eyosias's AI assistant. Ask me about his skills, experience, availability, or anything else!</span>
+                    <span>Hello! I'm Eyosias's AI assistant. Ask me about his skills, experience, availability, or projects.</span>
                 </div>
-                <div class="chat-suggestions">
-                    <button class="chat-suggest" data-q="What's your tech stack?">Tech stack?</button>
-                    <button class="chat-suggest" data-q="Are you available for hire?">Available?</button>
-                    <button class="chat-suggest" data-q="Tell me about your projects">Projects?</button>
+                <div class="chat-suggestions" id="chat-suggestions">
+                    <button type="button" class="chat-suggest" data-q="What's your tech stack?">Tech stack?</button>
+                    <button type="button" class="chat-suggest" data-q="Are you available for hire?">Available?</button>
+                    <button type="button" class="chat-suggest" data-q="Tell me about your projects">Projects?</button>
                 </div>
             </div>
             <div class="chat-input-row">
-                <input type="text" id="chat-input" placeholder="Ask me anything…" autocomplete="off">
-                <button id="chat-send" aria-label="Send">
+                <input type="text" id="chat-input" placeholder="Ask me anything…" autocomplete="off" maxlength="500">
+                <button type="button" id="chat-send" aria-label="Send">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z"/></svg>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- ===================== DIRECT MESSAGE MODAL (Let's Chat) ===================== -->
+    <div class="modal-overlay" id="dm-modal">
+        <div class="modal-box dm-modal-box glass" role="dialog" aria-label="Direct message Eyosias">
+            <button type="button" class="modal-close" id="dm-close" aria-label="Close direct message">✕</button>
+            <div class="dm-header">
+                <div class="chat-avatar">EB</div>
+                <div>
+                    <h3>Direct Message Eyosias</h3>
+                    <span class="chat-status"><span class="chat-online-dot"></span>Messages go straight to Eyosias</span>
+                </div>
+            </div>
+            <div class="dm-thread" id="dm-thread">
+                <div class="chat-msg bot">
+                    <span>Write your message below and it will be sent directly to Eyosias.</span>
+                </div>
+            </div>
+            <form class="dm-form" id="dm-form">
+                <div class="dm-meta-row">
+                    <input type="text" id="dm-name" placeholder="Your name" maxlength="100" required autocomplete="name">
+                    <input type="email" id="dm-email" placeholder="Your email" maxlength="100" required autocomplete="email">
+                </div>
+                <div class="dm-input-row">
+                    <input type="text" id="dm-input" placeholder="Type your direct message…" maxlength="5000" required autocomplete="off">
+                    <button type="submit" class="btn btn-primary dm-send-btn" id="dm-send">Send</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -858,7 +1120,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>
 

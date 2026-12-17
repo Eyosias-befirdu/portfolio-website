@@ -1,55 +1,53 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
+    const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const API = isLocalDev ? 'http://localhost:8001' : '';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     /* ─────────────────────────────────────────
-       1. CUSTOM CURSOR
+       0. 3D GRAND DOOR ENTRANCE ANIMATION
     ───────────────────────────────────────── */
-    const dot  = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
+    const doorIntro   = document.getElementById('door-intro');
+    const doorSkipBtn = document.getElementById('door-skip-btn');
+    if (doorIntro) {
+        if (prefersReducedMotion) {
+            doorIntro.remove();
+        } else {
+            document.body.style.overflow = 'hidden';
+            let finished = false;
 
-    if (dot && ring) {
-        let mouseX = 0, mouseY = 0;
-        let ringX  = 0, ringY  = 0;
+            const finishDoorIntro = () => {
+                if (finished) return;
+                finished = true;
+                doorIntro.classList.add('opening');
+                document.body.style.overflow = '';
+                setTimeout(() => doorIntro.remove(), 1850);
+            };
 
-        document.addEventListener('mousemove', e => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            dot.style.left  = mouseX + 'px';
-            dot.style.top   = mouseY + 'px';
-        });
+            // Step 1: character walks up to the portal, stops, scans & waves
+            requestAnimationFrame(() => {
+                setTimeout(() => doorIntro.classList.add('approaching'), 180);
+            });
 
-        // Smooth lag for ring
-        const animateRing = () => {
-            ringX += (mouseX - ringX) * 0.12;
-            ringY += (mouseY - ringY) * 0.12;
-            ring.style.left = ringX + 'px';
-            ring.style.top  = ringY + 'px';
-            requestAnimationFrame(animateRing);
-        };
-        animateRing();
+            // Step 2: iris blades twist open with shockwave & he walks into the portal
+            const autoTimer = setTimeout(finishDoorIntro, 2150);
 
-        // Hover effect on interactive elements
-        document.querySelectorAll('a, button, .skill-card, .project-card, .cert-card, .stat-card').forEach(el => {
-            el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
-            el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
-        });
-
-        document.addEventListener('mouseleave', () => {
-            dot.style.opacity  = '0';
-            ring.style.opacity = '0';
-        });
-        document.addEventListener('mouseenter', () => {
-            dot.style.opacity  = '1';
-            ring.style.opacity = '1';
-        });
+            doorSkipBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearTimeout(autoTimer);
+                document.body.style.overflow = '';
+                doorIntro.remove();
+            });
+        }
     }
 
     /* ─────────────────────────────────────────
-       2. PARTICLE CANVAS
+       1. PARTICLE CANVAS
     ───────────────────────────────────────── */
     const canvas = document.getElementById('particle-canvas');
-    if (canvas) {
+    if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
         let W, H, particles = [];
 
@@ -91,8 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let i = 0; i < 90; i++) particles.push(new Particle());
 
         const tick = () => {
-            ctx.clearRect(0, 0, W, H);
-            particles.forEach(p => { p.update(); p.draw() });
+            if (!document.hidden) {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(p => { p.update(); p.draw(); });
+            }
             requestAnimationFrame(tick);
         };
         tick();
@@ -106,8 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const navItems = document.querySelectorAll('.nav-links a');
 
     const onScroll = () => {
-        // scrolled glass effect
-        navbar.classList.toggle('scrolled', window.scrollY > 60);
+        // scrolled glass effect + hide ticker on scroll
+        const isScrolled = window.scrollY > 60;
+        navbar.classList.toggle('scrolled', isScrolled);
+        document.body.classList.toggle('is-scrolled', isScrolled);
 
         // active nav link
         let current = '';
@@ -209,11 +211,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const typedEl = document.getElementById('typed-text');
     if (typedEl) {
         const phrases = [
-            'scalable web apps.',
-            'AI/ML solutions.',
+            'web apps people use.',
             'computer vision systems.',
-            'secure backends.',
-            'intelligent products.',
+            'fast Python backends.',
+            'production AI tools.',
+            'clean user interfaces.',
         ];
         let phraseIdx = 0, charIdx = 0, deleting = false;
 
@@ -243,48 +245,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ─────────────────────────────────────────
-       9. IMAGE SLIDER
+       9. INTERACTIVE HERO CHARACTER STAGE
     ───────────────────────────────────────── */
-    const sliderImgs = document.querySelectorAll('.slider-img');
-    const photoDots  = document.querySelectorAll('.photo-dot');
-    let currentSlide = 0;
+    const heroStage      = document.getElementById('hero-stage');
+    const heroVisual     = document.querySelector('.hero-visual');
+    const heroCharSvg    = document.querySelector('.hero-char-svg');
+    const heroPupils     = document.querySelectorAll('.hero-pupil, .hero-pupil-glint');
+    const stageStatusTxt = document.getElementById('stage-status-text');
 
-    function goToSlide(idx) {
-        sliderImgs[currentSlide]?.classList.remove('active');
-        photoDots[currentSlide]?.classList.remove('active');
-        currentSlide = idx;
-        sliderImgs[currentSlide]?.classList.add('active');
-        photoDots[currentSlide]?.classList.add('active');
-    }
+    if (heroStage && hasFinePointer && !prefersReducedMotion) {
+        const area = heroVisual || heroStage;
+        area.addEventListener('mousemove', e => {
+            const { left, top, width, height } = area.getBoundingClientRect();
+            const nx = (e.clientX - left) / width - 0.5;   // -0.5 .. 0.5
+            const ny = (e.clientY - top)  / height - 0.5;
+            heroStage.style.transform = `perspective(1000px) rotateX(${ny * -14}deg) rotateY(${nx * 14}deg) scale3d(1.02,1.02,1.02)`;
+            if (heroCharSvg) {
+                heroCharSvg.style.transform = `translate(${nx * 12}px, ${ny * 10}px)`;
+            }
+        });
+        area.addEventListener('mouseleave', () => {
+            heroStage.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+            if (heroCharSvg) heroCharSvg.style.transform = '';
+        });
 
-    if (sliderImgs.length > 0) {
-        // Auto-advance
-        setInterval(() => {
-            goToSlide((currentSlide + 1) % sliderImgs.length);
-        }, 4000);
-
-        // Manual dot click
-        photoDots.forEach((dot, i) => {
-            dot.addEventListener('click', () => goToSlide(i));
+        // Subtle eye & lens-glare tracking across the viewport
+        const lensGlares = document.querySelectorAll('.lens-glare');
+        document.addEventListener('mousemove', e => {
+            if (!heroPupils.length) return;
+            const rect = heroStage.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height * 0.38;
+            const dx = Math.max(-3.2, Math.min(3.2, (e.clientX - cx) / 110));
+            const dy = Math.max(-2.4, Math.min(2.4, (e.clientY - cy) / 110));
+            heroPupils.forEach(p => {
+                p.style.transform = `translate(${dx}px, ${dy}px)`;
+            });
+            lensGlares.forEach(g => {
+                g.style.transform = `translate(${dx * 0.8}px, ${dy * 0.5}px)`;
+            });
         });
     }
 
-    /* ─────────────────────────────────────────
-       10. 3D TILT ON PROFILE (hex-frame)
-    ───────────────────────────────────────── */
-    const tiltWrapper = document.querySelector('.hero-visual');
-    const tiltEl      = document.querySelector('.hex-frame');
-
-    if (tiltWrapper && tiltEl) {
-        tiltWrapper.addEventListener('mousemove', e => {
-            const { left, top, width, height } = tiltWrapper.getBoundingClientRect();
-            const x = e.clientX - left, y = e.clientY - top;
-            const rx = ((y - height / 2) / (height / 2)) * -14;
-            const ry = ((x - width  / 2) / (width  / 2)) *  14;
-            tiltEl.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.03,1.03,1.03)`;
-        });
-        tiltWrapper.addEventListener('mouseleave', () => {
-            tiltEl.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+    if (heroStage) {
+        const statuses = [
+            'Building AI Vision',
+            'Training Deep Models',
+            'Shipping Full-Stack',
+            'Open for Projects'
+        ];
+        let statusIdx = 0;
+        const triggerWave = () => {
+            heroStage.classList.remove('waving');
+            void heroStage.offsetWidth;
+            heroStage.classList.add('waving');
+            statusIdx = (statusIdx + 1) % statuses.length;
+            if (stageStatusTxt) stageStatusTxt.textContent = statuses[statusIdx];
+            setTimeout(() => heroStage.classList.remove('waving'), 1500);
+        };
+        heroStage.addEventListener('click', triggerWave);
+        heroStage.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerWave();
+            }
         });
     }
 
@@ -292,23 +316,27 @@ document.addEventListener('DOMContentLoaded', () => {
        11. PARALLAX BACKGROUND GLOWS
     ───────────────────────────────────────── */
     const glows = document.querySelectorAll('.glow');
-    let lastGlowX = 0, lastGlowY = 0;
+    if (glows.length && hasFinePointer && !prefersReducedMotion) {
+        let lastGlowX = 0, lastGlowY = 0;
 
-    document.addEventListener('mousemove', e => {
-        lastGlowX = e.clientX / window.innerWidth;
-        lastGlowY = e.clientY / window.innerHeight;
-    });
-
-    const animateGlows = () => {
-        glows.forEach((g, i) => {
-            const speed = (i + 1) * 18;
-            const x = (lastGlowX * speed) - speed / 2;
-            const y = (lastGlowY * speed) - speed / 2;
-            g.style.transform = `translate(${x}px, ${y}px)`;
+        document.addEventListener('mousemove', e => {
+            lastGlowX = e.clientX / window.innerWidth;
+            lastGlowY = e.clientY / window.innerHeight;
         });
-        requestAnimationFrame(animateGlows);
-    };
-    animateGlows();
+
+        const animateGlows = () => {
+            if (!document.hidden) {
+                glows.forEach((g, i) => {
+                    const speed = (i + 1) * 18;
+                    const x = (lastGlowX * speed) - speed / 2;
+                    const y = (lastGlowY * speed) - speed / 2;
+                    g.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            }
+            requestAnimationFrame(animateGlows);
+        };
+        animateGlows();
+    }
 
     /* ─────────────────────────────────────────
        12. CONTACT FORM
@@ -329,8 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnText.textContent = 'Sending…';
 
             try {
-                const API_URL = window.location.hostname === 'localhost' ? 'http://localhost:8001' : '';
-                const res = await fetch(`${API_URL}/api/contact`, {
+                const res = await fetch(`${API}/api/contact`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, email, message }),
@@ -439,42 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ─────────────────────────────────────────
-       17. PAGE LOAD CURTAIN
-    ───────────────────────────────────────── */
-    const curtain = document.createElement('div');
-    curtain.style.cssText = `
-        position:fixed;inset:0;z-index:99999;
-        background:var(--bg);
-        display:flex;align-items:center;justify-content:center;
-        transition:opacity .7s ease, transform .7s ease;
-        flex-direction:column;gap:1.2rem;
-    `;
-    curtain.innerHTML = `
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-1px;color:#f1f5f9">
-            Eyosias<span style="color:#6366f1">.</span>
-        </div>
-        <div style="width:180px;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden">
-            <div id="load-bar" style="height:100%;width:0;border-radius:3px;
-                background:linear-gradient(90deg,#6366f1,#ec4899);
-                transition:width .6s ease">
-            </div>
-        </div>
-    `;
-    document.body.appendChild(curtain);
-
-    // Animate the load bar
-    requestAnimationFrame(() => {
-        document.getElementById('load-bar').style.width = '100%';
-    });
-
-    setTimeout(() => {
-        curtain.style.opacity  = '0';
-        curtain.style.transform = 'translateY(-20px)';
-        setTimeout(() => curtain.remove(), 750);
-    }, 900);
-
-    /* ─────────────────────────────────────────
-       18. SCROLL PROGRESS BAR
+       17. SCROLL PROGRESS BAR
     ───────────────────────────────────────── */
     const progressBar = document.createElement('div');
     progressBar.style.cssText = `
@@ -545,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (techItems.length) techIO.observe(techItems[0].closest('.tech-cloud') || techItems[0]);
 
     /* ─────────────────────────────────────────
-       23. KONAMI CODE — Easter Egg 🎉
+       23. KONAMI CODE — Easter Egg
     ───────────────────────────────────────── */
     const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown',
                         'ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
@@ -614,16 +606,9 @@ document.addEventListener('DOMContentLoaded', () => {
         labelIO.observe(el);
     });
 
-});
-
-
-/* ══════════════════════════════════════════
-   NEW FEATURES v5
-══════════════════════════════════════════ */
-
-document.addEventListener('DOMContentLoaded', () => {
-
-    const API = window.location.hostname === 'localhost' ? 'http://localhost:8001' : '';
+    /* ══════════════════════════════════════════
+       FEATURES (API-backed)
+    ══════════════════════════════════════════ */
 
     /* ─────────────────────────────────────────
        A. VISITOR COUNTER
@@ -661,21 +646,58 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`${API}/api/github/repos`)
             .then(r => r.json())
             .then(repos => {
-                ghGrid.innerHTML = repos.map(repo => `
-                    <a class="gh-card reveal" href="${repo.url}" target="_blank" rel="noopener">
-                        <div class="gh-card-header">
-                            <span class="gh-icon">📁</span>
-                            <span class="gh-name">${repo.name}</span>
-                        </div>
-                        <p class="gh-desc">${repo.description}</p>
-                        <div class="gh-footer">
-                            <span class="gh-lang" style="background:${LANG_COLORS[repo.language] || '#6366f1'}22;color:${LANG_COLORS[repo.language] || '#6366f1'};border-color:${LANG_COLORS[repo.language] || '#6366f1'}44">${repo.language}</span>
-                            <span class="gh-stat">⭐ ${repo.stars}</span>
-                            <span class="gh-stat">🍴 ${repo.forks}</span>
-                            <span class="gh-updated">${repo.updated}</span>
-                        </div>
-                    </a>
-                `).join('');
+                ghGrid.textContent = '';
+                repos.forEach(repo => {
+                    const safeUrl = typeof repo.url === 'string' && repo.url.startsWith('https://')
+                        ? repo.url
+                        : 'https://github.com/Eyosias-befirdu';
+
+                    const card = document.createElement('a');
+                    card.className = 'gh-card reveal';
+                    card.href = safeUrl;
+                    card.target = '_blank';
+                    card.rel = 'noopener noreferrer';
+
+                    const header = document.createElement('div');
+                    header.className = 'gh-card-header';
+                    const icon = document.createElement('span');
+                    icon.className = 'gh-icon';
+                    icon.textContent = 'Repo:';
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'gh-name';
+                    nameEl.textContent = repo.name || '';
+                    header.append(icon, nameEl);
+
+                    const desc = document.createElement('p');
+                    desc.className = 'gh-desc';
+                    desc.textContent = repo.description || 'No description';
+
+                    const footer = document.createElement('div');
+                    footer.className = 'gh-footer';
+                    const langColor = LANG_COLORS[repo.language] || '#6366f1';
+                    const lang = document.createElement('span');
+                    lang.className = 'gh-lang';
+                    lang.style.background = `${langColor}22`;
+                    lang.style.color = langColor;
+                    lang.style.borderColor = `${langColor}44`;
+                    lang.textContent = repo.language || '—';
+
+                    const stars = document.createElement('span');
+                    stars.className = 'gh-stat';
+                    stars.textContent = `Stars: ${repo.stars ?? 0}`;
+
+                    const forks = document.createElement('span');
+                    forks.className = 'gh-stat';
+                    forks.textContent = `Forks: ${repo.forks ?? 0}`;
+
+                    const updated = document.createElement('span');
+                    updated.className = 'gh-updated';
+                    updated.textContent = repo.updated || '';
+
+                    footer.append(lang, stars, forks, updated);
+                    card.append(header, desc, footer);
+                    ghGrid.appendChild(card);
+                });
 
                 // re-run reveal observer on new cards
                 ghGrid.querySelectorAll('.reveal').forEach(el => {
@@ -688,16 +710,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, 100);
                 });
 
-                // Re-attach tilt
-                ghGrid.querySelectorAll('.gh-card').forEach(card => {
-                    card.addEventListener('mousemove', e => {
-                        const r = card.getBoundingClientRect();
-                        const rx = ((e.clientY - r.top  - r.height/2) / r.height) * -8;
-                        const ry = ((e.clientX - r.left - r.width /2) / r.width ) *  8;
-                        card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+                // Re-attach tilt on fine pointer devices
+                if (hasFinePointer && !prefersReducedMotion) {
+                    ghGrid.querySelectorAll('.gh-card').forEach(card => {
+                        card.addEventListener('mousemove', e => {
+                            const r = card.getBoundingClientRect();
+                            const rx = ((e.clientY - r.top  - r.height/2) / r.height) * -8;
+                            const ry = ((e.clientX - r.left - r.width /2) / r.width ) *  8;
+                            card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+                        });
+                        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
                     });
-                    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-                });
+                }
             })
             .catch(() => {
                 ghGrid.innerHTML = '<p style="color:var(--text-muted);padding:2rem;grid-column:1/-1;text-align:center">Could not load GitHub data. <a href="https://github.com/Eyosias-befirdu" target="_blank" style="color:var(--accent)">Visit GitHub directly →</a></p>';
@@ -936,7 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ───────────────────────────────────────── */
     const cases = [
         {
-            title: '🧠 AI Image Classification System',
+            title: 'AI Image Classification System',
             tags: ['Python', 'TensorFlow', 'OpenCV', 'FastAPI', 'INSA'],
             problem: 'INSA needed an automated system to classify incoming image data at scale, replacing a manual review process that created bottlenecks.',
             solution: 'Built a full computer vision pipeline: data collection → preprocessing → CNN training → REST API deployment. Used transfer learning on ResNet-50 for high accuracy with limited data.',
@@ -944,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
             metrics: [{ val: '94%', label: 'Accuracy' }, { val: '28ms', label: 'Inference Time' }, { val: '10×', label: 'Faster Than Manual' }]
         },
         {
-            title: '🌐 Full-Stack Web Application',
+            title: 'Full-Stack Web Application',
             tags: ['React', 'FastAPI', 'PostgreSQL', 'Docker', 'TypeScript'],
             problem: 'Required a secure, scalable internal platform to manage operational data with role-based access control and real-time updates.',
             solution: 'Designed and built a complete platform: React + TypeScript frontend, FastAPI backend with JWT auth, PostgreSQL database with full audit trail.',
@@ -952,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
             metrics: [{ val: '99.9%', label: 'Uptime' }, { val: '<150ms', label: 'API Response' }, { val: '3×', label: 'Dev Speed' }]
         },
         {
-            title: '🎯 AI-Powered Detection System',
+            title: 'AI-Powered Detection System',
             tags: ['Python', 'YOLOv8', 'PyTorch', 'OpenCV', 'Real-time'],
             problem: 'Needed a real-time object detection system deployable in a high-security environment with strict latency requirements (sub-50ms per frame).',
             solution: 'Implemented YOLOv8 fine-tuned on a custom dataset, optimised with TensorRT for edge deployment. Built a streaming pipeline with OpenCV and a monitoring dashboard.',
@@ -973,19 +997,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h2>${c.title}</h2>
                 <div class="modal-tags">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
                 <div class="modal-section">
-                    <h3>🔍 The Problem</h3>
+                    <h3>The Problem</h3>
                     <p>${c.problem}</p>
                 </div>
                 <div class="modal-section">
-                    <h3>💡 The Solution</h3>
+                    <h3>The Solution</h3>
                     <p>${c.solution}</p>
                 </div>
                 <div class="modal-section">
-                    <h3>🛠 Tech Used</h3>
+                    <h3>Tech Used</h3>
                     <ul>${c.tech.map(t => `<li>${t}</li>`).join('')}</ul>
                 </div>
                 <div class="modal-section">
-                    <h3>📊 Results</h3>
+                    <h3>Results</h3>
                     <div class="modal-metrics">
                         ${c.metrics.map(m => `<div class="mm-item"><strong>${m.val}</strong><span>${m.label}</span></div>`).join('')}
                     </div>
@@ -1008,64 +1032,367 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ─────────────────────────────────────────
-       F. CHATBOT WIDGET
+       E2. DEV NOTES ARTICLE READER
     ───────────────────────────────────────── */
-    const chatWidget   = document.getElementById('chat-widget');
-    const chatToggle   = document.getElementById('chat-toggle');
-    const chatBox      = document.getElementById('chat-box');
-    const chatMessages = document.getElementById('chat-messages');
-    const chatInput    = document.getElementById('chat-input');
-    const chatSend     = document.getElementById('chat-send');
+    const articles = [
+        {
+            tag: 'AI / ML',
+            title: 'How I Built a Real-Time Object Detection System at INSA',
+            meta: 'August 2026 · 5 min read',
+            sections: [
+                {
+                    heading: '1. Defining Latency & Accuracy Targets',
+                    body: 'Real-time detection in production requires balancing mAP with frame-by-frame latency. Our target was sub-40ms per frame (25–30 FPS) on constrained edge hardware without sacrificing precision.'
+                },
+                {
+                    heading: '2. Data Pipeline & Model Tuning',
+                    body: 'We curated a clean, augmented dataset using OpenCV (mosaic, lighting jitter, perspective warps) and fine-tuned YOLOv8. Exporting to ONNX and TensorRT cut inference latency by more than half.'
+                },
+                {
+                    heading: '3. Serving & Monitoring',
+                    body: 'Wrapped the inference loop with a FastAPI control plane and lightweight health/throughput metrics so operators can monitor FPS, confidence distributions, and alerts in real time.'
+                }
+            ]
+        },
+        {
+            tag: 'Full-Stack',
+            title: 'FastAPI vs Django: What I Actually Use at Work',
+            meta: 'July 2026 · 4 min read',
+            sections: [
+                {
+                    heading: 'When I Choose FastAPI',
+                    body: 'For AI model serving, async microservices, and high-throughput REST APIs, FastAPI wins on speed, Pydantic type safety, and automatic OpenAPI docs.'
+                },
+                {
+                    heading: 'When I Choose Django',
+                    body: 'For data-heavy internal platforms that need an admin panel, mature ORM migrations, and built-in auth/permissions out of the box, Django saves weeks of boilerplate.'
+                },
+                {
+                    heading: 'My Production Setup',
+                    body: 'Often the best architecture uses both: Django or React for the core portal, and FastAPI microservices behind Nginx for ML inference and real-time endpoints.'
+                }
+            ]
+        },
+        {
+            tag: 'Career',
+            title: 'Getting AWS Certified as a Self-Taught Developer in Ethiopia',
+            meta: 'June 2026 · 6 min read',
+            sections: [
+                {
+                    heading: '1. Focusing on Core Cloud Concepts',
+                    body: 'Instead of memorizing every service name, I focused on IAM security, VPC networking, EC2 vs Lambda compute models, S3 storage classes, and pricing/billing tradeoffs.'
+                },
+                {
+                    heading: '2. Hands-On Practice',
+                    body: 'Deploying real containerized FastAPI + static frontend apps, configuring security groups, and reading AWS whitepapers made scenario questions intuitive on exam day.'
+                },
+                {
+                    heading: '3. Key Takeaway',
+                    body: 'Cloud fundamentals pair directly with full-stack and AI engineering — knowing how to deploy, secure, and scale what you build sets you apart.'
+                }
+            ]
+        }
+    ];
+
+    document.querySelectorAll('[data-article]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const art = articles[+btn.dataset.article];
+            if (!art || !modalContent || !modalOverlay) return;
+            modalContent.textContent = '';
+
+            const tagEl = document.createElement('div');
+            tagEl.className = 'modal-tags';
+            const tagSpan = document.createElement('span');
+            tagSpan.textContent = art.tag;
+            const metaSpan = document.createElement('span');
+            metaSpan.textContent = art.meta;
+            tagEl.append(tagSpan, metaSpan);
+
+            const titleEl = document.createElement('h2');
+            titleEl.textContent = art.title;
+
+            modalContent.append(titleEl, tagEl);
+
+            art.sections.forEach(sec => {
+                const secDiv = document.createElement('div');
+                secDiv.className = 'modal-section';
+                const h3 = document.createElement('h3');
+                h3.textContent = sec.heading;
+                const p = document.createElement('p');
+                p.textContent = sec.body;
+                secDiv.append(h3, p);
+                modalContent.appendChild(secDiv);
+            });
+
+            modalOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    /* ─────────────────────────────────────────
+       F. AI CHAT WIDGET (FAQ Only)
+    ───────────────────────────────────────── */
+    const chatWidget      = document.getElementById('chat-widget');
+    const chatToggle      = document.getElementById('chat-toggle');
+    const chatCloseBtn    = document.getElementById('chat-close-btn');
+    const chatMessages    = document.getElementById('chat-messages');
+    const chatInput       = document.getElementById('chat-input');
+    const chatSend        = document.getElementById('chat-send');
+    const chatSuggestions = document.getElementById('chat-suggestions');
 
     chatToggle?.addEventListener('click', () => {
-        chatWidget.classList.toggle('open');
-        if (chatWidget.classList.contains('open')) chatInput?.focus();
+        const isOpen = chatWidget.classList.toggle('open');
+        if (isOpen) {
+            const notif = chatWidget.querySelector('.chat-notif');
+            if (notif) notif.style.display = 'none';
+            chatInput?.focus();
+        }
+    });
+
+    chatCloseBtn?.addEventListener('click', () => {
+        chatWidget?.classList.remove('open');
     });
 
     document.querySelectorAll('.chat-suggest').forEach(btn => {
         btn.addEventListener('click', () => sendChat(btn.dataset.q));
     });
 
-    chatSend?.addEventListener('click', () => sendChat(chatInput.value));
+    chatSend?.addEventListener('click', () => sendChat(chatInput?.value || ''));
     chatInput?.addEventListener('keydown', e => {
         if (e.key === 'Enter') sendChat(chatInput.value);
     });
 
-    function addMsg(text, who) {
+    function appendBubble(container, text, who) {
+        if (!container) return null;
         const div = document.createElement('div');
         div.className = `chat-msg ${who}`;
-        div.innerHTML = `<span>${text}</span>`;
-        chatMessages.appendChild(div);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+        const span = document.createElement('span');
+        span.textContent = text;
+        div.appendChild(span);
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
         return div;
     }
 
     async function sendChat(text) {
-        if (!text || !text.trim()) return;
+        const cleanText = (text || '').trim();
+        if (!cleanText) return;
         if (chatInput) chatInput.value = '';
+        if (chatSuggestions) chatSuggestions.hidden = true;
+        appendBubble(chatMessages, cleanText, 'user');
 
-        // remove suggestions on first user msg
-        document.querySelector('.chat-suggestions')?.remove();
-
-        addMsg(text, 'user');
-
-        // typing indicator
-        const typing = addMsg('● ● ●', 'bot typing');
+        const typing = appendBubble(chatMessages, '● ● ●', 'bot typing');
 
         try {
             const res = await fetch(`${API}/api/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text })
+                body: JSON.stringify({ message: cleanText })
             });
             const data = await res.json();
-            typing.remove();
-            addMsg(data.reply, 'bot');
+            typing?.remove();
+            appendBubble(chatMessages, data.reply, 'bot');
         } catch {
-            typing.remove();
-            addMsg("I'm having trouble connecting. Email eyosibef@gmail.com directly! 📧", 'bot');
+            typing?.remove();
+            appendBubble(chatMessages, "I'm having trouble connecting. Email eyosibef@gmail.com directly.", 'bot');
         }
     }
+
+    /* ─────────────────────────────────────────
+       G. DIRECT MESSAGE MODAL ("Let's Chat" button)
+    ───────────────────────────────────────── */
+    const dmModal  = document.getElementById('dm-modal');
+    const dmClose  = document.getElementById('dm-close');
+    const dmThread = document.getElementById('dm-thread');
+    const dmForm   = document.getElementById('dm-form');
+    const dmName   = document.getElementById('dm-name');
+    const dmEmail  = document.getElementById('dm-email');
+    const dmInput  = document.getElementById('dm-input');
+    const dmSend   = document.getElementById('dm-send');
+
+    if (dmName) dmName.value = localStorage.getItem('dm_name') || '';
+    if (dmEmail) dmEmail.value = localStorage.getItem('dm_email') || '';
+
+    function openDirectChat() {
+        if (!dmModal) return;
+        navLinks?.classList.remove('nav-active');
+        mobileBtn?.classList.remove('active');
+        dmModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        if (dmName && !dmName.value.trim()) dmName.focus();
+        else if (dmEmail && !dmEmail.value.trim()) dmEmail.focus();
+        else dmInput?.focus();
+    }
+
+    function closeDirectChat() {
+        if (!dmModal) return;
+        dmModal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-chat]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openDirectChat();
+        });
+    });
+
+    dmClose?.addEventListener('click', closeDirectChat);
+    dmModal?.addEventListener('click', (e) => {
+        if (e.target === dmModal) closeDirectChat();
+    });
+
+    dmForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const senderName = (dmName?.value || '').trim();
+        const senderEmail = (dmEmail?.value || '').trim();
+        const messageText = (dmInput?.value || '').trim();
+
+        if (!senderName || !senderEmail || !messageText) return;
+
+        localStorage.setItem('dm_name', senderName);
+        localStorage.setItem('dm_email', senderEmail);
+        if (dmInput) dmInput.value = '';
+        if (dmSend) dmSend.disabled = true;
+
+        appendBubble(dmThread, messageText, 'user');
+        const sending = appendBubble(dmThread, 'Sending…', 'bot typing');
+
+        try {
+            const res = await fetch(`${API}/api/contact`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: senderName,
+                    email: senderEmail,
+                    message: messageText
+                })
+            });
+            sending?.remove();
+            if (res.ok) {
+                appendBubble(dmThread, `Delivered to Eyosias. He will reply to ${senderEmail}.`, 'bot');
+            } else {
+                const err = await res.json().catch(() => ({}));
+                appendBubble(dmThread, err.detail || 'Could not send message. Please try again.', 'bot');
+            }
+        } catch {
+            sending?.remove();
+            appendBubble(dmThread, 'Connection error. Please email eyosibef@gmail.com directly.', 'bot');
+        } finally {
+            if (dmSend) dmSend.disabled = false;
+            dmInput?.focus();
+        }
+    });
+
+    /* ─────────────────────────────────────────
+       H. PROJECT CATEGORY FILTER TABS
+    ───────────────────────────────────────── */
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const projectCards = document.querySelectorAll('.project-card[data-categories]');
+
+    filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            const target = pill.dataset.filter || 'all';
+            filterPills.forEach(p => p.classList.toggle('active', p === pill));
+            projectCards.forEach(card => {
+                const cats = (card.dataset.categories || '').split(' ');
+                const show = target === 'all' || cats.includes(target);
+                card.classList.toggle('is-hidden', !show);
+            });
+        });
+    });
+
+    /* ─────────────────────────────────────────
+       I. INTERACTIVE VISION API PLAYGROUND
+    ───────────────────────────────────────── */
+    const visionFile    = document.getElementById('vision-file');
+    const visionPreview = document.getElementById('vision-preview');
+    const visionRunBtn  = document.getElementById('vision-run-btn');
+    const visionResults = document.getElementById('vision-results');
+    let selectedVisionBlob = null;
+
+    document.querySelectorAll('.sample-btn[data-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedVisionBlob = null;
+            if (visionPreview) visionPreview.src = btn.dataset.sample;
+        });
+    });
+
+    visionFile?.addEventListener('change', () => {
+        const file = visionFile.files?.[0];
+        if (!file) return;
+        selectedVisionBlob = file;
+        if (visionPreview) visionPreview.src = URL.createObjectURL(file);
+    });
+
+    visionRunBtn?.addEventListener('click', async () => {
+        if (!visionResults || !visionPreview) return;
+        visionRunBtn.disabled = true;
+        visionRunBtn.textContent = 'Analyzing…';
+
+        try {
+            let fileToSend = selectedVisionBlob;
+            if (!fileToSend) {
+                const imgRes = await fetch(visionPreview.src);
+                fileToSend = await imgRes.blob();
+            }
+
+            const form = new FormData();
+            form.append('file', fileToSend, selectedVisionBlob?.name || 'sample.jpg');
+
+            const res = await fetch(`${API}/api/analyze-image`, {
+                method: 'POST',
+                body: form
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Analysis failed');
+
+            visionResults.textContent = '';
+
+            const grid = document.createElement('div');
+            grid.className = 'vr-grid';
+            const stats = [
+                ['Resolution', data.resolution],
+                ['Format', data.format],
+                ['Brightness', `${data.brightness_pct}% (${data.tone})`],
+                ['Edge Detail', `${data.detail_score}% (${data.complexity})`],
+                ['Inference Latency', `${data.latency_ms} ms`]
+            ];
+            stats.forEach(([label, val]) => {
+                const box = document.createElement('div');
+                box.className = 'vr-stat';
+                const sp = document.createElement('span');
+                sp.textContent = label;
+                const st = document.createElement('strong');
+                st.textContent = val;
+                box.append(sp, st);
+                grid.appendChild(box);
+            });
+
+            const pal = document.createElement('div');
+            pal.className = 'vr-palette';
+            (data.palette || []).forEach(hex => {
+                const sw = document.createElement('span');
+                sw.className = 'vr-swatch';
+                const dot = document.createElement('i');
+                dot.style.background = hex;
+                const code = document.createTextNode(hex);
+                sw.append(dot, code);
+                pal.appendChild(sw);
+            });
+
+            visionResults.append(grid, pal);
+        } catch (err) {
+            visionResults.textContent = '';
+            const msg = document.createElement('div');
+            msg.className = 'vr-placeholder';
+            msg.textContent = err.message || 'Could not reach Vision API.';
+            visionResults.appendChild(msg);
+        } finally {
+            visionRunBtn.disabled = false;
+            visionRunBtn.textContent = 'Run Vision Analysis';
+        }
+    });
 
 });
 
